@@ -1,0 +1,1 @@
+© 2020-2021 Tomasz Klim, Klim Baron Business Solutions Sp. o.o. Wszelkie prawa zastrzeżone.
