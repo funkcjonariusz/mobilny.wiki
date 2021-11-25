@@ -2,7 +2,7 @@
 
 To Wiki jest częścią projektu [Funkcjonariusz](https://funkcjonariusz.com/), platformy do dyskretnej eksfiltracji danych z:
 
-1. [Komputerów i serwerów](https://github.com/drivebadger/drivebadger/wiki/Tested-systems):
+1. [Komputerów i serwerów](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Testowane-systemy-operacyjne):
 
 - Windows - od XP do 11
 - Linux
