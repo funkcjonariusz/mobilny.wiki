@@ -1,0 +1,68 @@
+Mobile Badger can be run on any hardware, that has 2 working USB ports - from Raspberry Pi and its clones, through laptops, desktop computers, to servers. On this page you will find our insights and recommendations about **choosing the proper hardware particularly for you**.
+
+## Key factors for choosing the best hardware
+
+There are 3 key factors:
+
+- power (consumption, stability on not enough power, cooperation with power banks)
+- general CPU and I/O performance
+- number of available USB 3.0 (or newer) ports
+
+
+## Recommended models
+
+Below you'll find our 3 recommended computer models. **If you're looking for recommended external storage devices, go to [this page](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Polecany-sprzet) instead.**
+
+
+### For concealed use: [NanoPi-NEO2](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2) + [BakeBit NanoHat OLED](http://wiki.friendlyarm.com/wiki/index.php/NanoHat_OLED)
+
+- **absolutely the smallest one** (just 40 x 40 mm)
+- slow data transfers - general performance similar to Raspberry Pi 3B
+- only 2x USB 2.0 ports
+- only 512 MB RAM, which limits any possible future functionalities, eg. image recognition
+- small power requirements, works very well with majority of power banks, cheap power supplies etc.
+- uses customized version of Ubuntu 16.04 LTS
+- 8-line text OLED display, [showing current activities](https://github.com/drivebadger/mobilebadger/wiki/Events-display)
+- mini-jack sound output, 3 programmable keys, elegant case - easy to disguise as mp3 player
+- price [below $75](https://botland.com.pl/moduly-nanopi/9477-zestaw-complete-starter-kit-z-nanopi-neo-512mb-5904422313432.html)
+- this is [the probable successor](https://kamami.pl/nano-pi-board/580478-nanopi-neo3-minikomputer-z-procesorem-rockchip-rk3328-i-2gb-ram.html), with only 1x USB 3.0 port, 2 GB RAM, faster CPU, uses customized version of Ubuntu 20.04 LTS, unfortunately [without any display](https://github.com/drivebadger/mobilebadger/wiki/Events-display) (only [BlinkStick Strip](https://www.blinkstick.com/products/blinkstick-strip) can be used)
+
+Good choice, if:
+
+- you have plenty of time (eg. you're working with the victim 8h each day)
+- you want to bring (and use) it hidden inside a protected area, without being noticed by anyone
+
+<img src="https://cdn3.botland.com.pl/78517-pdt_540/zestaw-complete-starter-kit-z-nanopi-neo-512mb.jpg" width="200">
+
+
+### For mobile, but explicit use: Raspberry Pi 400
+
+- the fastest version of Raspberry Pi, with **resolved overheating problem** from Raspberry Pi 4
+- 6-7x better CPU performance than Raspberry Pi 3B or above NanoPi-NEO2
+- 2x USB 3.0 ports + 1x USB 2.0
+- **very power-hungry**, requires USB power supply with real 3A or more (such power supplies or power banks are quite massive, which can be problematic in the field - choosing an ordinary laptop can be a better option then)
+- tested with [Anker PowerCore Select 20000 mAh](https://www.x-kom.pl/p/525734-powerbank-anker-powercore-select-20000-mah-2x-usb-30-3a.html) power bank with 3A output (390g weight), works over 20h on idle
+- 2x HDMI output (for 2 monitors) - assuming that there will be no problem with external HDMI monitors in the attacked place, it's still smaller, lighter and way less expensive than dedicated laptop
+- compatible with most Raspberry Pi extensions, including [Pimoroni Blinkt](https://shop.pimoroni.com/products/blinkt) (Mobile Badger can [display current activities](Events-display) using customizable color codes on Blinkt - so monitor is not required)
+- uses either Raspbian Buster or Ubuntu 20.04 LTS for ARM (both 32 and 64 bit versions)
+- price [below $100](https://botland.com.pl/raspberry-pi-400/17918-raspberry-pi-400-us-wifi-dualband-bluetooth-4gb-ram-18ghz-728886755028.html)
+
+**Good choice, if you don't need to hide your equipment, but still need it to be mobile.**
+
+<img src="https://www.telepolis.pl/images/2020/11/raspberry-pi-400-klawiatura-i-myszka.jpg" width="450">
+
+<img src="https://allegro.stati.pl/AllegroIMG/PRODUCENCI/ANKER/PowerCore-Select-20000/a1-power-bank-anker-powercore-select-20000mah.jpg" width="350">
+
+
+### For stationary use: Dell Optiplex 7040 Micro
+
+- this particular model has 6x USB 3.0 ports, external power supply and case small enough to treat it as a mobile device
+- Intel Core i5-6500T CPU gives totally outstanding performance, comparing to the above models
+- you can install Debian Stretch/Buster, Ubuntu 18.04 / 20.04 LTS, or their any derivative (Mint, Mate, Kubuntu etc.)
+- price [below $300](https://amso.pl/product-pol-86195-Dell-Optiplex-7040-Micro-i5-6500T-2-5GHz-16GB-480GB-SSD-Windows-10-Professional-PL.html) (used, in very good condition, without SSD)
+
+Good choice, if you exfiltrate data from mobile devices at your place (instead of in-the-field), especially if you do it at bigger scale (court laboratory etc.).
+
+<img src="https://amso.pl/pol_pl_Dell-Optiplex-7040-Micro-i5-6500T-2-5GHz-16GB-480GB-SSD-Windows-10-Professional-PL-86195_1.jpg" width="350">
+
+<img src="https://amso.pl/pol_pl_Dell-Optiplex-7040-Micro-i5-6500T-2-5GHz-16GB-480GB-SSD-Windows-10-Professional-PL-86195_4.jpg" width="350">
