@@ -1,7 +1,7 @@
 Funkcjonariusz Mobilny został przetestowany z następującym sprzętem i systemami operacyjnymi:
 
-| Typ     | Model urządzenia        | Nazwa         | Wersja systemu | Komentarze |
-| ------- | ----------------------- | ------------- | -------------- | ---------- |
+| Typ     | Model    | Nazwa         | Wersja systemu | Komentarze |
+| ------- | -------- | ------------- | -------------- | ---------- |
 | telefon | A1778 | Apple iPhone 7 | iOS 14.7.1 | tylko iOS 14 (patrz niżej) |
 |  | XT1955-4 | Motorola G7 Power | Android 10 | |
 |  | XT2129-2 | Motorola G30 | Android 11 | |
@@ -16,8 +16,8 @@ Funkcjonariusz Mobilny został przetestowany z następującym sprzętem i system
 
 # Niekompatybilne systemy operacyjne
 
-| Typ     | Model urządzenia        | Nazwa         | Wersja systemu | Komentarze |
-| ------- | ----------------------- | ------------- | -------------- | ---------- |
+| Typ     | Model    | Nazwa         | Wersja systemu | Komentarze |
+| ------- | -------- | ------------- | -------------- | ---------- |
 | telefon | A1778 | Apple iPhone 7 | iOS 13.1-13.2.2 | manifest PTP jest poprawnie odczytywany, ale transfer się po chwili zawiesza |
 |  |  | BlackBerry PlayBook | BlackBerry PlayBook OS (QNX) 2.1.0.1917 | identyfikuje się jako zgodny z MTP, ale kernel nie potrafi go obsłużyć |
 |  | SQN100-3 | BlackBerry Q10 | BlackBerry 10 OS (10.3.3) | tryb MSC, ale kernel nie potrafi go obsłużyć |
