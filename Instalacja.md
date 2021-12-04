@@ -1,0 +1,36 @@
+### First stage - installing your chosen Debian/Ubuntu version
+
+1. Choose your hardware. Of course you are not bound to the [recommended hardware](Polecany-sprzet) - if you eg. have existing Raspberry Pi device, you can use it. Just test, if it gives you expected performance.
+
+2. Choose your Linux distribution. Mobile Badger can work on any Linux distribution that uses [systemd version 229](https://lwn.net/Articles/676160/) or newer, however is tested with Debian, Ubuntu and Raspbian.
+
+If your chosen hardware has 3 GB RAM or less, we advise that you choose 32-bit version (if you have 32- and 64-bit version to choose). Also, if you choosed specialized hardware like Raspberry Pi, it is better to use a specialized distribution (eg. Raspbian), with dedicated kernel version and additional userland tools, than generic Ubuntu for ARM.
+
+3. Install and configure your Linux.
+
+
+### Second stage - installing and configuring Mobile Badger
+
+1. Open the terminal, execute `sudo su -` to become root, and execute:
+
+```
+apt update
+apt install git
+git clone https://github.com/drivebadger/drivebadger /opt/drivebadger
+```
+
+2. Now you need to clone all chosen Drive Badger [configuration repositories](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja) and [hook repositories](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Hooki) into respectively `/opt/drivebadger/config` and `/opt/drivebadger/hooks` directories:
+
+- this includes also your own (or 3rd party) repositories outside [github.com/drivebadger](https://github.com/drivebadger) namespace
+- for Github private repositories, see scripts inside `/opt/drivebadger/internal/git` directory - you can use them to setup deployment keys, to update everything using `/opt/drivebadger/update.sh` script next time
+- you can also use SVN repositories
+- you can also manually create subdirectories there
+
+3. Make sure that you cloned everything that you want to use (see our reference install script below, as checklist). Then execute:
+
+`cd /opt/drivebadger/setup/mobile && ./install.sh`
+
+This will:
+
+- install all required external components
+- "arm" your computer by enabling custom rules that intercept events of plugging in USB devices
