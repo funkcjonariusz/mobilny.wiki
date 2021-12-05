@@ -92,17 +92,19 @@ Przewagą tego modelu nad poprzednikiem jest dużo większa wydajność (a więc
 <img src="https://kamami.pl/72356-thickbox_default/nanopi-neo3-minikomputer-z-procesorem-rockchip-rk3328-i-2gb-ram.jpg" width="350">
 
 
-## For mobile, but explicit use: Raspberry Pi 400
+## Do działania jawnego, ale częściowo mobilnego: Raspberry Pi 400
 
-- the fastest version of Raspberry Pi, with **resolved overheating problem** from Raspberry Pi 4
-- 6-7x better CPU performance than Raspberry Pi 3B or above NanoPi-NEO2
-- 2x USB 3.0 ports + 1x USB 2.0
-- **very power-hungry**, requires USB power supply with real 3A or more (such power supplies or power banks are quite massive, which can be problematic in the field - choosing an ordinary laptop can be a better option then)
-- tested with [Anker PowerCore Select 20000 mAh](https://www.x-kom.pl/p/525734-powerbank-anker-powercore-select-20000-mah-2x-usb-30-3a.html) power bank with 3A output (390g weight), works over 20h on idle
-- 2x HDMI output (for 2 monitors) - assuming that there will be no problem with external HDMI monitors in the attacked place, it's still smaller, lighter and way less expensive than dedicated laptop
-- compatible with most Raspberry Pi extensions, including [Pimoroni Blinkt](https://shop.pimoroni.com/products/blinkt) (Mobile Badger can [display current activities](Events-display) using customizable color codes on Blinkt - so monitor is not required)
-- uses either Raspbian Buster or Ubuntu 20.04 LTS for ARM (both 32 and 64 bit versions)
-- price [below $100](https://botland.com.pl/raspberry-pi-400/17918-raspberry-pi-400-us-wifi-dualband-bluetooth-4gb-ram-18ghz-728886755028.html)
+- najszybsza obecnie wersja Raspberry Pi, z **rozwiązanym problemem przegrzewania się** znanym z Raspberry Pi 4
+- 6-7x większa wydajność od Raspberry Pi 3B i NanoPi-NEO2
+- 2 porty USB 3.0 + 1 port USB 2.0
+- **bardzo prądożerne**, wymaga zasilacza USB o mocy 3A lub większej (tego typu zasilacze i power banki oczywiście istnieją, ale są dość masywne, co w terenie może być problematyczne - często prościej jest użyć po prostu laptopa)
+- przetestowane z power bankiem [Anker PowerCore Select 20000 mAh](https://www.x-kom.pl/p/525734-powerbank-anker-powercore-select-20000-mah-2x-usb-30-3a.html) z wyjściem 3A (waga 390g), w trybie idle pracuje ponad 20h
+- 2 porty HDMI, do podłączenia 2 monitorów - zakładając, że atak będzie prowadzony w miejscu, gdzie są dostępne monitory ze złączem HDMI, ten sprzęt jest mniejszy, lżejszy i tańszy od laptopa
+- kompatybilne z większością rozszerzeń dla Raspberry Pi, w tym z [Pimoroni Blinkt](https://shop.pimoroni.com/products/blinkt) (Funkcjonariusz Mobilny może na nim [sygnalizować bieżące aktywności](Events-display) za pomocą wielokolorowych diod LED, więc monitor nie jest niezbędny)
+- kompatybilne z systemami Raspbian Buster i Ubuntu 20.04 LTS w wersji dla procesorów ARM (z wersjami 32- i 64-bitowymi)
+- cena [poniżej 400 zł](https://botland.com.pl/raspberry-pi-400/17918-raspberry-pi-400-us-wifi-dualband-bluetooth-4gb-ram-18ghz-728886755028.html) brutto
+
+
 
 **Good choice, if you don't need to hide your equipment, but still need it to be mobile.**
 
