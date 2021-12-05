@@ -8,7 +8,7 @@ Może więc to być Raspberry Pi albo jego klony (jeśli oczekujesz przede wszys
 
 # Najważniejsze czynniki przy wyborze sprzętu
 
-Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 8 podstawowych czynników:
+Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 8 głównych czynników:
 - Twój sposób działania (determinuje to całą resztę):
    - mobilny, ukryty
    - mobilny, jawny
@@ -44,16 +44,24 @@ Na samym początku tego tekstu była mowa o przynajmniej 2 działających portac
 2. Podłączenie Twojego docelowego nośnika na dane - tu również przyda się port USB 3.0, natomiast w przypadku działań ukrytych można się zdecydować na eksfiltrację bezpośrednio na kartę pamięci, wówczas port ten nie jest niezbędny.
 3. Podłączenie [wyświetlacza](https://github.com/drivebadger/mobilebadger/wiki/Events-display) USB, np. BlinkStick Strip - w przypadku Raspberry Pi podstawowym typem wyświetlaczy są te z interfejsem GPIO (nakładane na złącze szpilkowe), wówczas port ten jest zbędny - natomiast w niektórych przypadkach większy sens może mieć właśnie wyświetlacz USB.
 
-
 # Eksfiltracja danych na kartę pamięci - kiedy to ma sens?
 
+Zarówno platforma Raspberry Pi jak i jej klony (w tym NanoPi) używa kart pamięci typu MicroSD do rozruchu systemu. Funkcjonariusz Mobilny może [zapisywać eksfiltrowane dane](https://github.com/drivebadger/mobilebadger/wiki/Data-storage) albo na zewnętrznym dysku USB, albo na wewnętrznej karcie pamięci (tryb "fallback storage").
 
-# Recommended models
+Z punktu widzenia funkcjonalnego, użycie wewnętrznej karty pamięci ma sens w trzech przypadkach:
+- prowadząc działania w trybie ukrytym, gdy zależy Ci na maksymalnym zakamuflowaniu sprzętu, za to proces eksfiltracji może trwać dużo dłużej
+- gdy niezbędna jest minimalizacja poboru prądu (gdy masz do dyspozycji tylko słaby power bank, bądź ładowarkę do telefonu)
+- jako pamięć zapasowa, na wypadek braku miejsca na dyskach zewnętrznych, ich awarii
 
-Below you'll find our 3 recommended computer models. **If you're looking for recommended external storage devices, go to [this page](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Polecany-sprzet) instead.**
+Wadą kart pamięci jest niewielka wydajność zapisu w porównaniu z dyskami SSD, jak również niewielka trwałość, gdy zacznie się je intensywnie zapisywać. Dlatego wszystkie te przypadki powinieneś rozpatrywać w kategoriach sytuacji awaryjnych - na które warto być przygotowanym, ale w miarę możliwości powinno się użyć zewnętrznego dysku SSD.
 
+Natomiast w przypadku działań stacjonarnych, gdy system jest uruchamiany z normalnego dysku SSD, a nie karty pamięci, tryb "fallback storage" jest jak najbardziej bezpieczny - pamiętaj jednak o ograniczonej ilości miejsca.
 
-## For concealed use: [NanoPi-NEO2](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2) + [BakeBit NanoHat OLED](http://wiki.friendlyarm.com/wiki/index.php/NanoHat_OLED)
+# Polecany przez nas sprzęt
+
+Poniżej kilka naszych rekomendacji z podziałem na sposoby działania.
+
+## Do działania w ukryciu: [NanoPi-NEO2](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2) + [BakeBit NanoHat OLED](http://wiki.friendlyarm.com/wiki/index.php/NanoHat_OLED)
 
 - **absolutely the smallest one** (just 40 x 40 mm)
 - slow data transfers - general performance similar to Raspberry Pi 3B
