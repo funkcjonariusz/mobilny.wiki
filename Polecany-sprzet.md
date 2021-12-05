@@ -67,9 +67,9 @@ Poniżej kilka naszych rekomendacji z podziałem na sposoby działania.
 - niewielka wydajność transferu danych - porównywalna do Raspberry Pi 3B
 - tylko 2 porty USB 2.0
 - tylko 512 MB RAM, co w zupełności wystarczy do eksfiltracji danych, ale ogranicza ewentualne przyszłe zastosowania (np. rozpoznawanie obrazu)
-- bardzo niewielkie zużycie energii, działa stabilnie na większości power banków, tanich ładowarek do telefonów itp., nie przegrzewa się
+- bardzo niewielkie zużycie energii, działa stabilnie na większości power banków, tanich ładowarek do telefonów itp. (oficjalne zapotrzebowanie 2A, realnie dużo mniejsze), nie przegrzewa się
 - zmodyfikowana wersja Ubuntu 16.04 LTS
-- 8-liniowy wyświetlacz tekstowy OLED, [pokazujący bieżące działania](https://github.com/drivebadger/mobilebadger/wiki/Events-display)
+- 8-liniowy wyświetlacz tekstowy OLED, [pokazujący bieżące aktywności](https://github.com/drivebadger/mobilebadger/wiki/Events-display)
 - zintegrowane wyjście dźwiękowe mini-jack, 3 programowalne przyciski, elegancka obudowa - łatwy do charakteryzacji jako odtwarzacz mp3
 - cena [poniżej 300 zł](https://botland.com.pl/moduly-nanopi/9477-zestaw-complete-starter-kit-z-nanopi-neo-512mb-5904422313432.html) brutto
 
@@ -87,7 +87,7 @@ Poniżej kilka naszych rekomendacji z podziałem na sposoby działania.
 - w porównaniu z poprzednikiem, brak wbudowanego wyświetlacza, przycisków i układu dźwiękowego, oraz plastikowa obudowa (mimo to dobrej jakości) zamiast aluminiowej
 - cena [poniżej 400 zł](https://kamami.pl/nano-pi-board/580478-nanopi-neo3-minikomputer-z-procesorem-rockchip-rk3328-i-2gb-ram.html) brutto
 
-Przewagą tego modelu nad poprzednikiem jest dużo większa wydajność (a więc szybkość eksfiltracji danych). Model ten powinien świetnie sprawdzić się wszędzie tam, gdzie możliwe jest wbudowanie któregoś z wyświetlaczy BlinkStick w jakąś większą konstrukcję - np. w deskę rozdzielczą samochodu.
+Przewagą tego modelu nad poprzednikiem jest dużo większa wydajność (a więc szybkość eksfiltracji danych). Model ten powinien świetnie sprawdzić się wszędzie tam, gdzie możliwe jest wbudowanie [któregoś z wyświetlaczy BlinkStick](https://www.blinkstick.com/) w jakąś większą konstrukcję - np. w deskę rozdzielczą samochodu.
 
 <img src="https://kamami.pl/72356-thickbox_default/nanopi-neo3-minikomputer-z-procesorem-rockchip-rk3328-i-2gb-ram.jpg" width="350">
 
