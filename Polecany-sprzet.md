@@ -6,7 +6,7 @@ Może więc to być Raspberry Pi albo jego klony (jeśli oczekujesz przede wszys
 
 ## Najważniejsze czynniki przy wyborze sprzętu
 
-Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 7 podstawowych czynników:
+Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 8 podstawowych czynników:
 - Twój sposób działania (determinuje to całą resztę):
    - mobilny, ukryty
    - mobilny, jawny
@@ -16,9 +16,23 @@ Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 7 podstawowych c
 - liczba dostępnych portów USB 3.0 lub nowszych
 - jakie są możliwości [sygnalizacji zdarzeń](https://github.com/drivebadger/mobilebadger/wiki/Events-display) (w przypadku wersji mobilnej)
 - nacisk na standaryzację i wymienność, czy maksymalizację parametrów (w przypadku wersji mobilnej)
+- temperatura pracy i kwestie chłodzenia (w przypadku wersji mobilnej)
 - możliwość zaszyfrowana dysku (w przypadku wersji stacjonarnej)
 
+## Sprzęt w pełni mobilny - co wybrać?
 
+Jeśli chcesz działać naprawdę mobilnie (czyli np. bezpośrednio na ulicy), laptop - nawet mały i lekki - nie będzie właściwym wyborem. To czego szukasz, to [platforma Raspberry Pi](https://www.raspberrypi.com/products/), oraz różne inspirowane nią klony.
+
+- "oryginalne" Raspberry Pi to postawienie na standaryzację (jest to sprzęt [bardzo znany i popularny](https://elektronikab2b.pl/biznes/51438-sprzedaz-komputerow-raspberry-pi-w-firmie-farnell-przekroczyla-15-milionow-sztuk), łatwo dostępny i łatwo wymienny, a poszczególne odsłony są ze sobą z grubsza kompatybilne)
+- poszczególne klony (a jest ich [naprawdę wiele](https://botland.com.pl/809-minikomputery-pozostale)) idą w bardzo różnych kierunkach i wnoszą bardzo różne możliwości: mniejsze rozmiary, większa wydajność, dodatkowe interfejsy, zintegrowany modem GSM itp. - ceną jest jednak niestandardowy sprzęt (którego może nagle zabraknąć w sklepach), niestandardowy system operacyjny (z różnymi autorskimi dodatkami od producenta), czy różne niespodziewane niedoróbki, które często wychodzą dopiero po zakupie
+
+W przypadku Funkcjonariusza Mobilnego
+
+## Ile portów USB i do czego są potrzebne
+
+- dysk źródłowy
+- dysk docelowy vs karta
+- wyświetlacz BlinkStick Strip
 
 
 ## rpi - oryginał czy klony i kiedy
