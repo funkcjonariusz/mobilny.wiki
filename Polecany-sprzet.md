@@ -45,6 +45,9 @@ Na samym początku tego tekstu była mowa o przynajmniej 2 działających portac
 3. Podłączenie [wyświetlacza](https://github.com/drivebadger/mobilebadger/wiki/Events-display) USB, np. BlinkStick Strip - w przypadku Raspberry Pi podstawowym typem wyświetlaczy są te z interfejsem GPIO (nakładane na złącze szpilkowe), wówczas port ten jest zbędny - natomiast w niektórych przypadkach większy sens może mieć właśnie wyświetlacz USB.
 
 
+# Eksfiltracja danych na kartę pamięci - kiedy to ma sens?
+
+
 # Recommended models
 
 Below you'll find our 3 recommended computer models. **If you're looking for recommended external storage devices, go to [this page](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Polecany-sprzet) instead.**
