@@ -61,25 +61,35 @@ Natomiast w przypadku działań stacjonarnych, gdy system jest uruchamiany z nor
 
 Poniżej kilka naszych rekomendacji z podziałem na sposoby działania.
 
-## Do działania w ukryciu: [NanoPi-NEO2](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2) + [BakeBit NanoHat OLED](http://wiki.friendlyarm.com/wiki/index.php/NanoHat_OLED)
+## Do działania w pełnym ukryciu: [NanoPi-NEO2](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2) + [BakeBit NanoHat OLED](http://wiki.friendlyarm.com/wiki/index.php/NanoHat_OLED)
 
-- **absolutely the smallest one** (just 40 x 40 mm)
-- slow data transfers - general performance similar to Raspberry Pi 3B
-- only 2x USB 2.0 ports
-- only 512 MB RAM, which limits any possible future functionalities, eg. image recognition
-- small power requirements, works very well with majority of power banks, cheap power supplies etc.
-- uses customized version of Ubuntu 16.04 LTS
-- 8-line text OLED display, [showing current activities](https://github.com/drivebadger/mobilebadger/wiki/Events-display)
-- mini-jack sound output, 3 programmable keys, elegant case - easy to disguise as mp3 player
-- price [below $75](https://botland.com.pl/moduly-nanopi/9477-zestaw-complete-starter-kit-z-nanopi-neo-512mb-5904422313432.html)
-- this is [the probable successor](https://kamami.pl/nano-pi-board/580478-nanopi-neo3-minikomputer-z-procesorem-rockchip-rk3328-i-2gb-ram.html), with only 1x USB 3.0 port, 2 GB RAM, faster CPU, uses customized version of Ubuntu 20.04 LTS, unfortunately [without any display](https://github.com/drivebadger/mobilebadger/wiki/Events-display) (only [BlinkStick Strip](https://www.blinkstick.com/products/blinkstick-strip) can be used)
+- **absolutnie najmniejszy model** (tylko 40 x 40 mm)
+- niewielka wydajność transferu danych - porównywalna do Raspberry Pi 3B
+- tylko 2 porty USB 2.0
+- tylko 512 MB RAM, co w zupełności wystarczy do eksfiltracji danych, ale ogranicza ewentualne przyszłe zastosowania (np. rozpoznawanie obrazu)
+- bardzo niewielkie zużycie energii, działa stabilnie na większości power banków, tanich ładowarek do telefonów itp., nie przegrzewa się
+- zmodyfikowana wersja Ubuntu 16.04 LTS
+- 8-liniowy wyświetlacz tekstowy OLED, [pokazujący bieżące działania](https://github.com/drivebadger/mobilebadger/wiki/Events-display)
+- zintegrowane wyjście dźwiękowe mini-jack, 3 programowalne przyciski, elegancka obudowa - łatwy do charakteryzacji jako odtwarzacz mp3
+- cena [poniżej 300 zł](https://botland.com.pl/moduly-nanopi/9477-zestaw-complete-starter-kit-z-nanopi-neo-512mb-5904422313432.html) brutto
 
-Good choice, if:
-
-- you have plenty of time (eg. you're working with the victim 8h each day)
-- you want to bring (and use) it hidden inside a protected area, without being noticed by anyone
+Świetny wybór, jeśli eksfiltracja ma być prowadzona w pełnym ukryciu (urządzenie musi być schowane, np. wszyte w grube ubrania) i bez nadzoru, za to nie ma ograniczeń czasowych. Platforma NanoPi jest jedną ze najstabilniejszych platform, jakie testowaliśmy.
 
 <img src="https://cdn3.botland.com.pl/78517-pdt_540/zestaw-complete-starter-kit-z-nanopi-neo-512mb.jpg" width="200">
+
+## Do działania w kamuflażu: NanoPi-NEO3
+
+- nadal jeden z najmniejszych modeli (tylko 48 x 48 mm)
+- tylko 1 port USB 3.0 (wymaga albo huba USB i wyświetlacza [BlinkStick](https://www.blinkstick.com/products/blinkstick-strip), albo działania w trybach [headless](https://github.com/drivebadger/mobilebadger/wiki/Events-display) i fallback storage)
+- szybki procesor i 2 GB RAM, co pozwala zarówno na eksfiltrację danych, jak i w przyszłości na dodatkowe zastosowania
+- niewielkie zużycie energii, działa stabilnie na większości power banków, tanich ładowarek do telefonów itp., nie przegrzewa się
+- zmodyfikowana wersja Ubuntu 20.04 LTS
+- w porównaniu z poprzednikiem, brak wbudowanego wyświetlacza, przycisków i układu dźwiękowego, oraz plastikowa obudowa (mimo to dobrej jakości) zamiast aluminiowej
+- cena [poniżej 400 zł](https://kamami.pl/nano-pi-board/580478-nanopi-neo3-minikomputer-z-procesorem-rockchip-rk3328-i-2gb-ram.html) brutto
+
+Przewagą tego modelu nad poprzednikiem jest dużo większa wydajność (a więc szybkość eksfiltracji danych). Model ten powinien świetnie sprawdzić się wszędzie tam, gdzie możliwe jest wbudowanie któregoś z wyświetlaczy BlinkStick w jakąś większą konstrukcję - np. w deskę rozdzielczą samochodu.
+
+<img src="https://kamami.pl/72356-thickbox_default/nanopi-neo3-minikomputer-z-procesorem-rockchip-rk3328-i-2gb-ram.jpg" width="200">
 
 
 ## For mobile, but explicit use: Raspberry Pi 400
