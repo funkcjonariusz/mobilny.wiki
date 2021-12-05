@@ -28,9 +28,9 @@ Jeśli chcesz działać w ukryciu (i zarazem w pełni mobilnie), laptop - nawet 
 
 W przypadku Funkcjonariusza Mobilnego i działań w ukryciu, **Raspberry Pi 4 nie będzie dobrym wyborem** - owszem, jest to relatywnie wydajny sprzęt, ma jednak 2 poważne problemy:
 - z temperaturą pracy (niezbędne jest aktywne chłodzenie, które wymusza otwarty obieg powietrza wokół urządzenia, przez co nie da się go schować, a wentylatory o tak małej średnicy są relatywnie łatwo słyszalne)
-- z zasilaniem (pobór mocy rzędu 3A ogranicza jego zastosowanie do raptem kilku największych power banków lub zasilania stacjonarnego)
+- z zasilaniem (pobór mocy rzędu 3A ogranicza jego zastosowanie do raptem kilku najmocniejszych power banków i zasilaczy stacjonarnych - nawet popularne zasilacze od telefonów są zbyt słabe)
 
-Niezłym wyborem - jeśli chcesz iść w kierunku standaryzacji - wydaje się starszy model Raspberry Pi 3B, który ma wprawdzie kilka razy mniejszą wydajność, ale nie ma powyższych problemów - może więc pracować w ukryciu. Najlepszym wyborem zdaje się jednak być platforma NanoPi, której 2 warianty przedstawiamy niżej.
+Niezłym wyborem - jeśli chcesz iść w kierunku standaryzacji - wydaje się starszy model Raspberry Pi 3B, który ma wprawdzie kilka razy mniejszą wydajność, ale nie ma powyższych problemów - może więc pracować w ukryciu. Najlepszym wyborem zdaje się jednak być platforma NanoPi, której dwa warianty przedstawiamy niżej.
 
 ## Ile portów USB i do czego są potrzebne
 
