@@ -4,7 +4,7 @@ Funkcjonariusz Mobilny może być uruchomiony na absolutnie dowolnym sprzęcie, 
 
 Może więc to być Raspberry Pi albo jego klony (jeśli oczekujesz przede wszystkim dyskrecji i mobilności), albo dowolny laptop lub komputer stacjonarny (jeśli oczekujesz większej mocy obliczeniowej). Poniżej znajdziesz nasze przemyślenia i porady dotyczące wyboru sprzętu, który najlepiej spełni Twoje indywidualne potrzeby.
 
-## Najważniejsze czynniki przy wyborze sprzętu
+# Najważniejsze czynniki przy wyborze sprzętu
 
 Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 8 podstawowych czynników:
 - Twój sposób działania (determinuje to całą resztę):
@@ -19,7 +19,7 @@ Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 8 podstawowych c
 - temperatura pracy i kwestie chłodzenia (w przypadku wersji mobilnej)
 - możliwość zaszyfrowana dysku (w przypadku wersji stacjonarnej)
 
-## Sprzęt mobilny do działań w ukryciu - co wybrać i dlaczego?
+# Sprzęt mobilny do działań w ukryciu - co wybrać i dlaczego?
 
 Jeśli chcesz działać w ukryciu (i zarazem w pełni mobilnie), laptop - nawet mały i lekki - nie będzie właściwym wyborem. To czego szukasz, to [platforma Raspberry Pi](https://www.raspberrypi.com/products/), oraz różne inspirowane nią klony.
 
@@ -32,23 +32,23 @@ W przypadku Funkcjonariusza Mobilnego i działań w ukryciu, **Raspberry Pi 4 ni
 
 Niezłym wyborem - jeśli chcesz iść w kierunku standaryzacji - wydaje się starszy model Raspberry Pi 3B, który ma wprawdzie kilka razy mniejszą wydajność, ale nie ma powyższych problemów - może więc pracować w ukryciu. Najlepszym wyborem zdaje się jednak być platforma NanoPi, której dwa warianty przedstawiamy niżej.
 
-## Ile portów USB i do czego są potrzebne
+# Ile portów USB i do czego są potrzebne
 
 Na samym początku tego tekstu była mowa o przynajmniej 2 działających portach USB. Tak naprawdę wymagana ilość portów zależy od zastosowania. Porty USB (pomijając już port zasilający) potrzebne są do trzech zastosowań:
 
 1. Podłączenie eksfiltrowanego nośnika:
-   - preferowany jest tu port USB 3.0, a w przypadku działań stacjonarnych, opcjonalnie nawet nowszy
+   - preferowany jest tu port USB 3.0, a w przypadku działań stacjonarnych, opcjonalnie nawet nowszy (i szybszy)
    - zależnie od mocy obliczeniowej rozważanego sprzętu, może się przydać więcej takich portów (do eksfiltracji kilku nośników równolegle)
 2. Podłączenie Twojego docelowego nośnika na dane - tu również przyda się port USB 3.0, natomiast w przypadku działań ukrytych można się zdecydować na eksfiltrację bezpośrednio na kartę pamięci, wówczas port ten nie jest niezbędny.
 3. Podłączenie [wyświetlacza](https://github.com/drivebadger/mobilebadger/wiki/Events-display) USB, np. BlinkStick Strip - w przypadku Raspberry Pi podstawowym typem wyświetlaczy są te z interfejsem GPIO (nakładane na złącze szpilkowe), wówczas port ten jest zbędny - natomiast w niektórych przypadkach większy sens może mieć właśnie wyświetlacz USB.
 
 
-## Recommended models
+# Recommended models
 
 Below you'll find our 3 recommended computer models. **If you're looking for recommended external storage devices, go to [this page](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Polecany-sprzet) instead.**
 
 
-### For concealed use: [NanoPi-NEO2](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2) + [BakeBit NanoHat OLED](http://wiki.friendlyarm.com/wiki/index.php/NanoHat_OLED)
+## For concealed use: [NanoPi-NEO2](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2) + [BakeBit NanoHat OLED](http://wiki.friendlyarm.com/wiki/index.php/NanoHat_OLED)
 
 - **absolutely the smallest one** (just 40 x 40 mm)
 - slow data transfers - general performance similar to Raspberry Pi 3B
@@ -69,7 +69,7 @@ Good choice, if:
 <img src="https://cdn3.botland.com.pl/78517-pdt_540/zestaw-complete-starter-kit-z-nanopi-neo-512mb.jpg" width="200">
 
 
-### For mobile, but explicit use: Raspberry Pi 400
+## For mobile, but explicit use: Raspberry Pi 400
 
 - the fastest version of Raspberry Pi, with **resolved overheating problem** from Raspberry Pi 4
 - 6-7x better CPU performance than Raspberry Pi 3B or above NanoPi-NEO2
@@ -88,7 +88,7 @@ Good choice, if:
 <img src="https://allegro.stati.pl/AllegroIMG/PRODUCENCI/ANKER/PowerCore-Select-20000/a1-power-bank-anker-powercore-select-20000mah.jpg" width="350">
 
 
-### For stationary use: Dell Optiplex 7040 Micro
+## For stationary use: Dell Optiplex 7040 Micro
 
 - this particular model has 6x USB 3.0 ports, external power supply and case small enough to treat it as a mobile device
 - Intel Core i5-6500T CPU gives totally outstanding performance, comparing to the above models
