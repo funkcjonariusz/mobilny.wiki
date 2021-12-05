@@ -34,12 +34,14 @@ Niezłym wyborem - jeśli chcesz iść w kierunku standaryzacji - wydaje się st
 
 ## Ile portów USB i do czego są potrzebne
 
-- dysk źródłowy
-- dysk docelowy vs karta
-- wyświetlacz BlinkStick Strip
+Na samym początku tego tekstu była mowa o przynajmniej 2 działających portach USB. Tak naprawdę wymagana ilość portów zależy od zastosowania. Porty USB (pomijając już port zasilający) potrzebne są do trzech zastosowań:
 
+1. Podłączenie eksfiltrowanego nośnika:
+   - preferowany jest tu port USB 3.0, a w przypadku działań stacjonarnych, opcjonalnie nawet nowszy
+   - zależnie od mocy obliczeniowej rozważanego sprzętu, może się przydać więcej takich portów (do eksfiltracji kilku nośników równolegle)
+2. Podłączenie Twojego docelowego nośnika na dane - tu również przyda się port USB 3.0, natomiast w przypadku działań ukrytych można się zdecydować na eksfiltrację bezpośrednio na kartę pamięci, wówczas port ten nie jest niezbędny.
+3. Podłączenie [wyświetlacza](https://github.com/drivebadger/mobilebadger/wiki/Events-display) USB, np. BlinkStick Strip - w przypadku Raspberry Pi podstawowym typem wyświetlaczy są te z interfejsem GPIO (nakładane na złącze szpilkowe), wówczas port ten jest zbędny - natomiast w niektórych przypadkach większy sens może mieć właśnie wyświetlacz USB.
 
-## rpi - oryginał czy klony i kiedy
 
 ## Recommended models
 
