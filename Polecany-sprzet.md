@@ -1,13 +1,27 @@
-Mobile Badger can be run on any hardware, that has 2 working USB ports - from Raspberry Pi and its clones, through laptops, desktop computers, to servers. On this page you will find our insights and recommendations about **choosing the proper hardware particularly for you**.
+Funkcjonariusz Mobilny może być uruchomiony na absolutnie dowolnym sprzęcie, który:
+- ma co najmniej 2 działające porty USB (a pod pewnymi warunkami nawet 1 port USB)
+- da radę uruchomić dowolną wersję Debiana, Ubuntu, Kali, Raspbiana (lub innego klona Debiana) wydaną po 2016
 
-## Key factors for choosing the best hardware
+Może więc to być Raspberry Pi albo jego klony (jeśli oczekujesz przede wszystkim dyskrecji i mobilności), albo dowolny laptop lub komputer stacjonarny (jeśli oczekujesz większej mocy obliczeniowej). Poniżej znajdziesz nasze przemyślenia i porady dotyczące wyboru sprzętu, który najlepiej spełni Twoje indywidualne potrzeby.
 
-There are 3 key factors:
+## Najważniejsze czynniki przy wyborze sprzętu
 
-- power (consumption, stability on not enough power, cooperation with power banks)
-- general CPU and I/O performance
-- number of available USB 3.0 (or newer) ports
+Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 7 podstawowych czynników:
+- Twój sposób działania (determinuje to całą resztę):
+   - mobilny, ukryty
+   - mobilny, jawny
+   - stacjonarny
+- zasilanie (pobór mocy, stabilność przy zbyt słabym zasilaniu, współpraca z power bankami)
+- wydajność procesora i I/O
+- liczba dostępnych portów USB 3.0 lub nowszych
+- jakie są możliwości [sygnalizacji zdarzeń](https://github.com/drivebadger/mobilebadger/wiki/Events-display) (w przypadku wersji mobilnej)
+- nacisk na standaryzację i wymienność, czy maksymalizację parametrów (w przypadku wersji mobilnej)
+- możliwość zaszyfrowana dysku (w przypadku wersji stacjonarnej)
 
+
+
+
+## rpi - oryginał czy klony i kiedy
 
 ## Recommended models
 
