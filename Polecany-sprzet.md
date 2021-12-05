@@ -19,14 +19,20 @@ Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 8 podstawowych c
 - temperatura pracy i kwestie chłodzenia (w przypadku wersji mobilnej)
 - możliwość zaszyfrowana dysku (w przypadku wersji stacjonarnej)
 
-## Sprzęt w pełni mobilny - co wybrać?
+## Sprzęt mobilny do działań w ukryciu - co wybrać?
 
-Jeśli chcesz działać naprawdę mobilnie (czyli np. bezpośrednio na ulicy), laptop - nawet mały i lekki - nie będzie właściwym wyborem. To czego szukasz, to [platforma Raspberry Pi](https://www.raspberrypi.com/products/), oraz różne inspirowane nią klony.
+Jeśli chcesz działać w ukryciu (i zarazem w pełni mobilnie), laptop - nawet mały i lekki - nie będzie właściwym wyborem. To czego szukasz, to [platforma Raspberry Pi](https://www.raspberrypi.com/products/), oraz różne inspirowane nią klony.
 
 - "oryginalne" Raspberry Pi to postawienie na standaryzację (jest to sprzęt [bardzo znany i popularny](https://elektronikab2b.pl/biznes/51438-sprzedaz-komputerow-raspberry-pi-w-firmie-farnell-przekroczyla-15-milionow-sztuk), łatwo dostępny i łatwo wymienny, a poszczególne odsłony są ze sobą z grubsza kompatybilne)
 - poszczególne klony (a jest ich [naprawdę wiele](https://botland.com.pl/809-minikomputery-pozostale)) idą w bardzo różnych kierunkach i wnoszą bardzo różne możliwości: mniejsze rozmiary, większa wydajność, dodatkowe interfejsy, zintegrowany modem GSM itp. - ceną jest jednak niestandardowy sprzęt (którego może nagle zabraknąć w sklepach), niestandardowy system operacyjny (z różnymi autorskimi dodatkami od producenta), czy różne niespodziewane niedoróbki, które często wychodzą dopiero po zakupie
 
-W przypadku Funkcjonariusza Mobilnego
+W przypadku Funkcjonariusza Mobilnego i działań w ukryciu, **Raspberry Pi 4 nie będzie dobrym wyborem** - owszem, jest to relatywnie wydajny sprzęt, ma jednak 2 poważne problemy:
+- z temperaturą pracy (niezbędne jest aktywne chłodzenie, które wymusza otwarty obieg powietrza wokół urządzenia, przez co nie da się go schować, a wentylatory o tak małej średnicy są relatywnie łatwo słyszalne)
+- z zasilaniem (pobór mocy rzędu 3A ogranicza jego zastosowanie do raptem kilku największych power banków lub zasilania stacjonarnego)
+
+Niezłym wyborem - jeśli chcesz iść w kierunku standaryzacji - wydaje się starszy model Raspberry Pi 3B, który ma wprawdzie kilka razy mniejszą wydajność, ale nie ma powyższych problemów - może więc pracować w ukryciu.
+
+Najlepszym wyborem zdaje się być platforma NanoPi, której 2 warianty przedstawiamy niżej.
 
 ## Ile portów USB i do czego są potrzebne
 
