@@ -1,3 +1,5 @@
+**Szukasz polecanych modeli dysków zewnętrznych USB i pen drive'ów? Przejdź na [tą stronę](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Polecany-sprzet).**
+
 Funkcjonariusz Mobilny może być uruchomiony na absolutnie dowolnym sprzęcie, który:
 - ma co najmniej 2 działające porty USB (a pod pewnymi warunkami nawet 1 port USB)
 - da radę uruchomić dowolną wersję Debiana, Ubuntu, Kali, Raspbiana (lub innego klona Debiana) wydaną po 2016
