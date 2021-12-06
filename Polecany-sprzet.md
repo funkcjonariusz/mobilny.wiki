@@ -2,7 +2,7 @@
 
 Funkcjonariusz Mobilny może być uruchomiony na absolutnie dowolnym sprzęcie, który:
 - ma co najmniej 2 działające porty USB (a pod pewnymi warunkami nawet 1 port USB)
-- da radę uruchomić dowolną wersję Debiana, Ubuntu, Kali, Raspbiana (lub innego klona Debiana) wydaną po 2016
+- da radę uruchomić dowolną wersję Debiana, Ubuntu, Kali, Raspbiana (lub innego klona Debiana) wydaną po 2016 (a dokładnie, z [systemd w wersji 229](https://lwn.net/Articles/676160/) lub wyższej)
 
 Może więc to być Raspberry Pi albo jego klony (jeśli oczekujesz przede wszystkim dyskrecji i mobilności), albo dowolny laptop lub komputer stacjonarny (jeśli oczekujesz większej mocy obliczeniowej). Poniżej znajdziesz nasze przemyślenia i porady dotyczące wyboru sprzętu, który najlepiej spełni Twoje indywidualne potrzeby.
 
