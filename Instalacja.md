@@ -1,5 +1,11 @@
 # Faza 1: wybór odpowiedniej platformy, instalacja systemu
 
+Zanim zaczniesz cokolwiek instalować, musisz wybrać [platformę sprzętową](Polecany-sprzet) - sprzęt determinuje bowiem możliwe systemy operacyjne:
+
+- platforma Raspberry Pi to Raspbian (obecnie Raspberry Pi OS), względnie Ubuntu for ARM
+- platforma NanoPi to Ubuntu w specjalnej wersji od FriendlyElec (preinstalowane na karcie pamięci)
+- normalny komputer stacjonarny lub laptop - Debian, Ubuntu, Kali Linux lub inny klon Debiana z [systemd w wersji 229](https://lwn.net/Articles/676160/) lub wyższej) (czyli wydaną w 2016 lub później)
+- Macbook z [procesorem M1](https://support.apple.com/en-us/HT211814) - Kali Linux
 
 
 ### First stage - installing your chosen Debian/Ubuntu version
