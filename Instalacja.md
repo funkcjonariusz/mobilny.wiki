@@ -1,3 +1,7 @@
+# Faza 1: wybór odpowiedniej platformy, instalacja systemu
+
+
+
 ### First stage - installing your chosen Debian/Ubuntu version
 
 1. Choose your hardware. Of course you are not bound to the [recommended hardware](Polecany-sprzet) - if you eg. have existing Raspberry Pi device, you can use it. Just test, if it gives you expected performance.
