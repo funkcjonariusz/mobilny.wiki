@@ -104,23 +104,21 @@ Przewagą tego modelu nad poprzednikiem jest dużo większa wydajność (a więc
 - kompatybilne z systemami Raspbian Buster i Ubuntu 20.04 LTS w wersji dla procesorów ARM (z wersjami 32- i 64-bitowymi)
 - cena [poniżej 400 zł](https://botland.com.pl/raspberry-pi-400/17918-raspberry-pi-400-us-wifi-dualband-bluetooth-4gb-ram-18ghz-728886755028.html) brutto
 
-
-
-**Good choice, if you don't need to hide your equipment, but still need it to be mobile.**
+Dobry wybór, jeśli działasz w pełni jawnie i nie musisz ukrywać ani kamuflować sprzętu, natomiast zależy Ci na przynajmniej częściowej mobilności.
 
 <img src="https://www.telepolis.pl/images/2020/11/raspberry-pi-400-klawiatura-i-myszka.jpg" width="450">
 
 <img src="https://allegro.stati.pl/AllegroIMG/PRODUCENCI/ANKER/PowerCore-Select-20000/a1-power-bank-anker-powercore-select-20000mah.jpg" width="350">
 
 
-## For stationary use: Dell Optiplex 7040 Micro
+## Do działania w pełni stacjonarnego: Dell Optiplex 7040 Micro
 
-- this particular model has 6x USB 3.0 ports, external power supply and case small enough to treat it as a mobile device
-- Intel Core i5-6500T CPU gives totally outstanding performance, comparing to the above models
-- you can install Debian Stretch/Buster, Ubuntu 18.04 / 20.04 LTS, or their any derivative (Mint, Mate, Kubuntu etc.)
-- price [below $300](https://amso.pl/product-pol-86195-Dell-Optiplex-7040-Micro-i5-6500T-2-5GHz-16GB-480GB-SSD-Windows-10-Professional-PL.html) (used, in very good condition, without SSD)
+- ten konkretny model ma aż 6 portów USB 3.0, zewnętrzny zasilacz i obudowę na tyle niewielką, aby mimo wszystko pozwolić na pewien stopień mobilności
+- procesor Intel Core i5-6500T CPU zapewnia wydajność absolutnie nieporównywalną ze wszystkimi powyższymi modelami
+- Debian Stretch/Buster, Ubuntu 18.04 / 20.04 LTS, albo dowolna dystrybucja pochodna (Mint, Mate, Kubuntu, Kali itd.)
+- cena [1200-1550 zł](https://amso.pl/product-pol-86195-Dell-Optiplex-7040-Micro-i5-6500T-2-5GHz-16GB-480GB-SSD-Windows-10-Professional-PL.html) brutto (zależna od dokładnej konfiguracji, używany, poleasingowy, w stanie idealnym)
 
-Good choice, if you exfiltrate data from mobile devices at your place (instead of in-the-field), especially if you do it at bigger scale (court laboratory etc.).
+Dobry wybór, jeśli prowadzisz eksfiltrację danych na większą skalę, w warunkach stacjonarnych (np. laboratorium policyjne).
 
 <img src="https://amso.pl/pol_pl_Dell-Optiplex-7040-Micro-i5-6500T-2-5GHz-16GB-480GB-SSD-Windows-10-Professional-PL-86195_1.jpg" width="350">
 
