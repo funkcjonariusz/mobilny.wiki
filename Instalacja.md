@@ -17,13 +17,112 @@ Jeśli Twoja wybrana platforma ma 3 GB RAM lub mniej, a masz dla niej wybór pom
 
 
 
-1. Open the terminal, execute `sudo su -` to become root, and execute:
+
+
+
+### Instalacja podstawowa
+
+Uruchom komputer z nowo przygotowanego dysku w trybie "persistent" lub "encrypted persistent". Upewnij się, że masz połączenie z Internetem (podłącz kabel lub skonfiguruj sieć Wi-fi), po czym otwórz terminal tekstowy i wykonaj `sudo su -` aby przełączyć się na roota. Będąc już rootem, wykonaj kolejno:
 
 ```
 apt update
 apt install git
 git clone https://github.com/drivebadger/drivebadger /opt/drivebadger
+git clone https://github.com/drivebadger/compat /opt/drivebadger/external/compat
+git clone https://github.com/drivebadger/ext-veracrypt /opt/drivebadger/external/ext-veracrypt
 ```
+
+(dlaczego [Drive Badger](https://github.com/funkcjonariusz/projekt/wiki/Pytania#funkcjonariusz-vs-drive-badger)?)
+
+### Konfiguracja i dodatki funkcjonalne
+
+Powyższe 3 repozytoria to wersja minimum - wystarczająca, aby uruchomić proces eksfiltracji danych, ale nie będzie on działał optymalnie. Do powyższego zestawu musisz jeszcze dorzucić wybrane [repozytoria konfiguracyjne](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja) i [hooki](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Hooki) - klonując je do katalogów odpowiednio `/opt/drivebadger/config` i `/opt/drivebadger/hooks`:
+
+- to dotyczy **również Twoich dodatkowych repozytoriów** (spoza przestrzeni nazw [github.com/drivebadger](https://github.com/drivebadger))
+- możesz używać również repozytoriów prywatnych - [tutaj](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja#instalacja-repozytorium-prywatnego) masz instrukcję ich instalacji i późniejszej aktualizacji
+- możesz też używać repozytoriów SVN - skrypt `/opt/drivebadger/update.sh` również je rozpoznaje i aktualizuje
+- możesz też ręcznie (albo własnymi skryptami) tworzyć podkatalogi wewnątrz `/opt/drivebadger/config` i `/opt/drivebadger/hooks` - jesteś wówczas odpowiedzialny za zarządzanie zawartością tych podkatalogów
+
+Upewnij się, że zainstalowałeś wszystkie komponenty, których zamierzasz używać (zobacz [ten artykuł](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja) oraz poniższy przykład gotowego skryptu instalacyjnego jako przykłady komponentów, jakie masz do wyboru). Póki co, możesz do woli restartować komputer i ponownie uruchamiać Kali Linuxa.
+
+### Klucze szyfrujące
+
+Funkcjonariusz wspiera 4 najbardziej istotne metody szyfrowania: [Apple FileVault](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Szyfrowanie-dyskow-(FileVault)), [Bitlocker](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Szyfrowanie-dyskow-(Bitlocker)), [LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Szyfrowanie-dyskow-(LUKS)) i [VeraCrypt](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Szyfrowanie-dyskow-(VeraCrypt)).
+
+Oczywiście aby odszyfrowanie czegokolwiek było możliwe, musisz jeszcze zainstalować repozytoria z hasłami i/lub kluczami odzyskiwania (jeśli posiadasz tylko te hasła/klucze) - lub wgrać klucze przypisane do dysków do katalogu `/run/live/persistence/sda3/.files/.keys`. Dokładną instrukcję znajdziesz na [tej stronie](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Szyfrowanie-dyskow#przechowywanie-kluczy).
+
+Prywatne repozytoria z kluczami [instalujesz podobnie](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja#instalacja-repozytorium-prywatnego) jak prywatne repozytoria konfiguracyjne:
+
+```
+GIT_SSH=/opt/drivebadger/internal/git/helper.sh \
+	GIT_KEY=~/.ssh/id_github_nazwa-repozytorium \
+	git clone \
+	git@github.com:twoj-uzytkownik-github/nazwa-repozytorium.git \
+	/opt/drivebadger/config/nazwa-repozytorium
+```
+
+### Modyfikatory systemy plików
+
+Funkcjonariusz posiada funkcjonalność [modyfikacji systemu plików](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Modyfikacja-systemu-plikow) w locie, zaraz po jego eksfiltracji. Aby z niej skorzystać, musisz najpierw stworzyć własny injector - zobacz [repozytorium z przykładami](https://github.com/drivebadger/injectors-playground). Mając gotowe repozytorium z injectorem, instalujesz je w katalogu `/opt/drivebadger/injectors` w sposób identyczny, jak instaluje się [hooki](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Hooki).
+
+Pamiętaj, że **w Polsce dozwolone jest używanie tej funkcji tylko w celach testowych**, ew. technicznego przygotowania działań, które mają być prowadzone już poza polską jurysdykcją.
+
+### Uzbrojenie dysku
+
+W terminalu tekstowym, jako root, wykonaj:
+
+`cd /opt/drivebadger/setup/mobile && ./install.sh`
+
+Spowoduje to uzbrojenie dysku USB - od teraz, po każdym kolejnym restarcie:
+
+- będzie już uruchamiany Funkcjonariusz w trybie eksfiltracji danych (również na Twoim własnym komputerze, stąd istotne jest, aby nie "uzbroić" dysku zbyt wcześnie)
+- będzie też domyślnie uruchamiany serwer ssh z domyślnym użytkownikiem i hasłem (`kali`/`kali` - możesz je zmienić)
+- system będzie uruchamiany w trybie tekstowym, z automatycznie zalogowanym użytkownikiem `kali` (tryb graficzny będzie można w każdej chwili uruchomić poleceniem `startx`)
+
+Jeśli chcesz już po uzbrojeniu dysku, trwale przywrócić tryb graficzny, wykonaj na terminalu polecenie:
+
+`systemctl set-default graphical.target`
+
+
+# Przykładowy skrypt instalacyjny
+
+Poniższy przykład powinien być uruchamiany na terminalu jako użytkownik `root`. Instaluje on wszystkie możliwe komponenty:
+
+```
+apt update
+apt install git
+
+git clone https://github.com/drivebadger/drivebadger /opt/drivebadger
+git clone https://github.com/drivebadger/hook-wcxftp /opt/drivebadger/hooks/hook-wcxftp
+git clone https://github.com/drivebadger/hook-fstab /opt/drivebadger/hooks/hook-fstab
+git clone https://github.com/drivebadger/exclude-windows /opt/drivebadger/config/exclude-windows
+git clone https://github.com/drivebadger/exclude-macos /opt/drivebadger/config/exclude-macos
+git clone https://github.com/drivebadger/exclude-linux /opt/drivebadger/config/exclude-linux
+git clone https://github.com/drivebadger/exclude-antivirus /opt/drivebadger/config/exclude-antivirus
+git clone https://github.com/drivebadger/exclude-software /opt/drivebadger/config/exclude-software
+git clone https://github.com/drivebadger/exclude-devel /opt/drivebadger/config/exclude-devel
+git clone https://github.com/drivebadger/exclude-user /opt/drivebadger/config/exclude-user
+git clone https://github.com/drivebadger/exclude-erp /opt/drivebadger/config/exclude-erp
+git clone https://github.com/drivebadger/compat /opt/drivebadger/external/compat
+git clone https://github.com/drivebadger/ext-veracrypt /opt/drivebadger/external/ext-veracrypt
+
+# w tym miejscu instalujesz własne repozytoria:
+# - paczki z kluczami szyfrującymi do dysków; przykład: https://github.com/drivebadger/keys-bitlocker-demo
+# - ewentualne hooki, injectory i inne dodatki funkcjonalne
+
+cd /opt/drivebadger/setup/mobile && ./install.sh
+```
+
+
+
+
+
+
+
+
+
+
+
 
 2. Now you need to clone all chosen Drive Badger [configuration repositories](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja) and [hook repositories](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Hooki) into respectively `/opt/drivebadger/config` and `/opt/drivebadger/hooks` directories:
 
