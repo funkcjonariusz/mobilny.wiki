@@ -11,7 +11,7 @@ Zanim zabierzesz się za instalację czegokolwiek, musisz dokonać wyboru [platf
 
 #### Wersja 32- czy 64-bitowa?
 
-Jeśli Twoja wybrana platforma ma 3 GB RAM lub mniej, a masz dla niej wybór pomiędzy 32- i 64-bitowym systemem operacyjnym, wybierz wersję 32-bitową.
+Jeśli Twoja wybrana platforma ma 3 GB RAM lub mniej, a masz dla niej wybór pomiędzy 32- i 64-bitowym systemem operacyjnym, wybierz [wersję 32-bitową](https://www.lubby.org/ebooks/memory/32bit.htm), gdyż zarządza ona dużo efektywniej tak niewielką ilością pamięci. System 64-bitowy opłaca się dopiero od 4 GB RAM.
 
 # Faza 2: instalacja Funkcjonariusza Mobilnego
 
