@@ -1,8 +1,8 @@
 # Faza 1: wybór odpowiedniej platformy, instalacja systemu
 
-Zanim zaczniesz cokolwiek instalować, musisz wybrać [platformę sprzętową](Polecany-sprzet) - sprzęt determinuje bowiem możliwe systemy operacyjne:
+Zanim zabierzesz się za instalację czegokolwiek, musisz dokonać wyboru [platformy sprzętowej](Polecany-sprzet) - wybór ten determinuje zarówno możliwe systemy operacyjne, jak i sam sposób ich instalacji:
 
-- platforma Raspberry Pi to Raspbian (obecnie Raspberry Pi OS), względnie Ubuntu for ARM
+- platforma Raspberry Pi to Raspbian (obecnie [Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/)), względnie [Ubuntu for Raspberry Pi](https://ubuntu.com/download/raspberry-pi) - pobrany obraz systemu musisz nagrać na kartę pamięci, a następnie na pierwszej partycji (która się dopiero utworzy) [utworzyć pusty plik o nazwie "ssh"](https://linuxize.com/post/how-to-enable-ssh-on-raspberry-pi/) (bez rozszerzenia)
 - platforma NanoPi to Ubuntu w specjalnej wersji od FriendlyElec (preinstalowane na karcie pamięci)
 - normalny komputer stacjonarny lub laptop - Debian, Ubuntu, Kali Linux lub inny klon Debiana z [systemd w wersji 229](https://lwn.net/Articles/676160/) lub wyższej) (czyli wydaną w 2016 lub później)
 - Macbook z [procesorem M1](https://support.apple.com/en-us/HT211814) - Kali Linux
