@@ -9,19 +9,13 @@ Zanim zabierzesz się za instalację czegokolwiek, musisz dokonać wyboru [platf
    - pobrać [obraz instalacyjny](https://www.kali.org/get-kali/#kali-bare-metal) i go zainstalować zamiast Mac OS
    - pobrać [obraz Live](https://www.kali.org/get-kali/#kali-live) i go każdorazowo [uruchamiać](https://support.apple.com/pl-pl/guide/mac-help/mchlp1034/mac) w trybie Live USB Encrypted Persistence (podobnie jak w przypadku [Funkcjonariusza](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Jak-zacz%C4%85%C4%87%3F), tyle że zamiast Funkcjonariusza musisz zainstalować Funkcjonariusza Mobilnego) - zaletą tego trybu jest możliwość [zaszyfrowania partycji z danymi](https://www.kali.org/docs/usb/usb-persistence/)
 
+#### Wersja 32- czy 64-bitowa?
 
-### First stage - installing your chosen Debian/Ubuntu version
+Jeśli Twoja wybrana platforma ma 3 GB RAM lub mniej, a masz dla niej wybór pomiędzy 32- i 64-bitowym systemem operacyjnym, wybierz wersję 32-bitową.
 
-1. Choose your hardware. Of course you are not bound to the [recommended hardware](Polecany-sprzet) - if you eg. have existing Raspberry Pi device, you can use it. Just test, if it gives you expected performance.
-
-2. Choose your Linux distribution. Mobile Badger can work on any Linux distribution that uses [systemd version 229](https://lwn.net/Articles/676160/) or newer, however is tested with Debian, Ubuntu and Raspbian.
-
-If your chosen hardware has 3 GB RAM or less, we advise that you choose 32-bit version (if you have 32- and 64-bit version to choose). Also, if you choosed specialized hardware like Raspberry Pi, it is better to use a specialized distribution (eg. Raspbian), with dedicated kernel version and additional userland tools, than generic Ubuntu for ARM.
-
-3. Install and configure your Linux.
+# Faza 2: instalacja Funkcjonariusza Mobilnego
 
 
-### Second stage - installing and configuring Mobile Badger
 
 1. Open the terminal, execute `sudo su -` to become root, and execute:
 
