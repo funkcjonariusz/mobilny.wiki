@@ -16,7 +16,7 @@ Decydując się na użycie Kali Linuxa masz dwie możliwości:
 2. Pobrać [obraz Live](https://www.kali.org/get-kali/#kali-live):
 - [zapisać go na dysk zewnętrzny](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Instalacja#faza-2-instalacja-kali-linuxa) 
 - stworzyć na tym dysku dodatkową, trzecią, [szyfrowaną partycję](https://www.kali.org/docs/usb/usb-persistence/) na dane
-- każdorazowo uruchamiać system z tego dysku w trybie Live USB Encrypted Persistence (podobnie jak w przypadku [Funkcjonariusza](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Jak-zacz%C4%85%C4%87%3F), tyle że zamiast Funkcjonariusza musisz zainstalować Funkcjonariusza Mobilnego)
+- każdorazowo uruchamiać system z tego dysku w trybie Live USB Encrypted Persistence (prawie identycznie jak w przypadku [Funkcjonariusza](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Jak-zacz%C4%85%C4%87%3F), tyle że w kolejnych krokach zamiast Funkcjonariusza musisz zainstalować Funkcjonariusza Mobilnego)
 
 Ten drugi tryb daje Ci największe możliwości: Kali Linux pracuje tak samo jak gdyby był normalnie zainstalowany na komputerze, pozwalając też na zaszyfrowanie partycji z danymi (co w ogóle nie jest możliwe na Raspberry Pi).
 
