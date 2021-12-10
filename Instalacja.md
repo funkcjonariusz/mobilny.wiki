@@ -5,7 +5,7 @@ Zanim zabierzesz się za instalację czegokolwiek, musisz dokonać wyboru [platf
 - platforma Raspberry Pi to Raspbian (obecnie [Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/)), względnie [Ubuntu for Raspberry Pi](https://ubuntu.com/download/raspberry-pi) - pobrany obraz systemu musisz nagrać na kartę pamięci, a następnie, koniecznie przed pierwszym startem systemu, na pierwszej partycji [utworzyć pusty plik o nazwie "ssh"](https://linuxize.com/post/how-to-enable-ssh-on-raspberry-pi/) (bez rozszerzenia)
 - platforma NanoPi ([NEO2](https://download.friendlyarm.com/nanopineo2) i [NEO3](https://download.friendlyarm.com/nanopineo3)) to Ubuntu w specjalnej wersji od FriendlyElec (pobrany obraz systemu po nagraniu na kartę pamięci jest gotowy do pracy)
 - normalny komputer stacjonarny lub laptop - [Debian](https://www.debian.org/distrib/), [Ubuntu](https://ubuntu.com/download), [Kali Linux](https://www.kali.org/get-kali/) lub inny klon Debiana z [systemd w wersji 229](https://lwn.net/Articles/676160/) lub wyższej (czyli wydany w 2016 lub później) - pobrany obraz musisz nagrać na płytę CD lub pen drive'a i wykonać standardową instalację systemu
-- Macbook z [procesorem M1](https://support.apple.com/en-us/HT211814) - [Kali Linux](https://www.kali.org/get-kali/) (patrz niżej)
+- Macbook (w tym z [procesorem M1](https://support.apple.com/en-us/HT211814)) - [Kali Linux](https://www.kali.org/get-kali/) (patrz niżej)
 
 ### Raspberry Pi - Raspbian czy Ubuntu?
 
