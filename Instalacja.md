@@ -7,7 +7,18 @@ Zanim zabierzesz się za instalację czegokolwiek, musisz dokonać wyboru [platf
 - normalny komputer stacjonarny lub laptop - [Debian](https://www.debian.org/distrib/), [Ubuntu](https://ubuntu.com/download), [Kali Linux](https://www.kali.org/get-kali/) lub inny klon Debiana z [systemd w wersji 229](https://lwn.net/Articles/676160/) lub wyższej (czyli wydany w 2016 lub później) - pobrany obraz musisz nagrać na płytę CD lub pen drive'a i wykonać standardową instalację systemu
 - Macbook z [procesorem M1](https://support.apple.com/en-us/HT211814) - [Kali Linux](https://www.kali.org/get-kali/) (patrz niżej)
 
-### Kali Linux - pełna instalacja czy tryb Live?
+### Raspberry Pi - Raspbian czy Ubuntu?
+
+[Wybierając platformę](Polecany-sprzet#sprz%C4%99t-mobilny-do-dzia%C5%82a%C5%84-w-ukryciu---co-wybra%C4%87-i-dlaczego) Raspberry Pi, masz do wyboru 2 systemy: Raspbian lub Ubuntu. Różnice między nimi:
+- Raspbian (oryginalnie dostępny tylko w wersji 32-bitowej) - jest to system Debian, mocno zmodyfikowany pod Raspberry Pi, z różnymi dodatkowymi narzędziami i prekonfigurowany do działania w trybie graficznym
+- Raspberry Pi OS (czyli [64-bitowy Raspbian](https://pimylifeup.com/raspberry-pi-64-bit/)) - tej wersji raczej unikaj, gdyż ma ona jeszcze (grudzień 2021) różne drobne niedoróbki
+- Ubuntu 20.04 for Raspberry Pi - dostępne w wersjach 32- i 64-bit, obsługuje tylko model Raspberry Pi 4, jego potencjalną przewagą jest większa zgodność ze standardowym Ubuntu Server, oraz nieco nowsze wersje pakietów z oprogramowaniem, niż w przypadku Debiana
+
+### Wersja 32- czy 64-bitowa?
+
+Jeśli Twoja wybrana platforma ma 3 GB RAM lub mniej, a masz dla niej wybór pomiędzy 32- i 64-bitowym systemem operacyjnym, wybierz [wersję 32-bitową](https://www.lubby.org/ebooks/memory/32bit.htm), gdyż zarządza ona dużo efektywniej tak niewielką ilością pamięci. System 64-bitowy opłaca się dopiero od 4 GB RAM.
+
+### Kali Linux - pełna instalacja czy tryb Live USB Persistence?
 
 Decydując się na użycie Kali Linuxa masz dwie możliwości:
 
@@ -21,10 +32,6 @@ Decydując się na użycie Kali Linuxa masz dwie możliwości:
 Ten drugi tryb daje Ci największe możliwości: Kali Linux pracuje tak samo jak gdyby był normalnie zainstalowany na komputerze, pozwalając też na zaszyfrowanie partycji z danymi (co w ogóle nie jest możliwe na Raspberry Pi).
 
 Z drugiej strony, uruchamianie Kali Linuxa w tym trybie (nawet bez szyfrowania partycji) wymaga użycia ekranu i klawiatury, aby manualnie wybrać czwartą lub piątą opcję w menu startowym - co jest z reguły bezproblemowe na laptopie, ale już może stanowić poważny problem na komputerze stacjonarnym działającym w trybie headless.
-
-### Wersja 32- czy 64-bitowa?
-
-Jeśli Twoja wybrana platforma ma 3 GB RAM lub mniej, a masz dla niej wybór pomiędzy 32- i 64-bitowym systemem operacyjnym, wybierz [wersję 32-bitową](https://www.lubby.org/ebooks/memory/32bit.htm), gdyż zarządza ona dużo efektywniej tak niewielką ilością pamięci. System 64-bitowy opłaca się dopiero od 4 GB RAM.
 
 # Faza 2: instalacja Funkcjonariusza Mobilnego
 
