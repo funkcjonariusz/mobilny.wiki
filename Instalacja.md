@@ -5,11 +5,24 @@ Zanim zabierzesz się za instalację czegokolwiek, musisz dokonać wyboru [platf
 - platforma Raspberry Pi to Raspbian (obecnie [Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/)), względnie [Ubuntu for Raspberry Pi](https://ubuntu.com/download/raspberry-pi) - pobrany obraz systemu musisz nagrać na kartę pamięci, a następnie, koniecznie przed pierwszym startem systemu, na pierwszej partycji [utworzyć pusty plik o nazwie "ssh"](https://linuxize.com/post/how-to-enable-ssh-on-raspberry-pi/) (bez rozszerzenia)
 - platforma NanoPi ([NEO2](https://download.friendlyarm.com/nanopineo2) i [NEO3](https://download.friendlyarm.com/nanopineo3)) to Ubuntu w specjalnej wersji od FriendlyElec (pobrany obraz systemu po nagraniu na kartę pamięci jest gotowy do pracy)
 - normalny komputer stacjonarny lub laptop - [Debian](https://www.debian.org/distrib/), [Ubuntu](https://ubuntu.com/download), [Kali Linux](https://www.kali.org/get-kali/) lub inny klon Debiana z [systemd w wersji 229](https://lwn.net/Articles/676160/) lub wyższej (czyli wydany w 2016 lub później) - pobrany obraz musisz nagrać na płytę CD lub pen drive'a i wykonać standardową instalację systemu
-- Macbook z [procesorem M1](https://support.apple.com/en-us/HT211814) - w przypadku Kali Linuxa masz dwie możliwości:
-   - pobrać [obraz instalacyjny](https://www.kali.org/get-kali/#kali-bare-metal) i go zainstalować zamiast Mac OS
-   - pobrać [obraz Live](https://www.kali.org/get-kali/#kali-live) i go każdorazowo [uruchamiać](https://support.apple.com/pl-pl/guide/mac-help/mchlp1034/mac) w trybie Live USB Encrypted Persistence (podobnie jak w przypadku [Funkcjonariusza](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Jak-zacz%C4%85%C4%87%3F), tyle że zamiast Funkcjonariusza musisz zainstalować Funkcjonariusza Mobilnego) - zaletą tego trybu jest możliwość [zaszyfrowania partycji z danymi](https://www.kali.org/docs/usb/usb-persistence/)
+- Macbook z [procesorem M1](https://support.apple.com/en-us/HT211814) - [Kali Linux](https://www.kali.org/get-kali/) (patrz niżej)
 
-#### Wersja 32- czy 64-bitowa?
+### Kali Linux - pełna instalacja czy tryb Live?
+
+Decydując się na użycie Kali Linuxa masz dwie możliwości:
+
+1. Pobrać [obraz instalacyjny](https://www.kali.org/get-kali/#kali-bare-metal) dla wybranej architektury sprzętowej i wykonać pełną instalację, jako podstawowy system na komputerze (albo jako multi-boot, czego jednak nie polecamy).
+
+2. Pobrać [obraz Live](https://www.kali.org/get-kali/#kali-live):
+- [zapisać go na dysk zewnętrzny](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Instalacja#faza-2-instalacja-kali-linuxa) 
+- stworzyć na tym dysku dodatkową, trzecią, [szyfrowaną partycję](https://www.kali.org/docs/usb/usb-persistence/) na dane
+- każdorazowo uruchamiać system z tego dysku w trybie Live USB Encrypted Persistence (podobnie jak w przypadku [Funkcjonariusza](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Jak-zacz%C4%85%C4%87%3F), tyle że zamiast Funkcjonariusza musisz zainstalować Funkcjonariusza Mobilnego)
+
+Ten drugi tryb daje Ci największe możliwości: Kali Linux pracuje tak samo jak gdyby był normalnie zainstalowany na komputerze, pozwalając też na zaszyfrowanie partycji z danymi (co w ogóle nie jest możliwe na Raspberry Pi).
+
+Z drugiej strony, uruchamianie Kali Linuxa w tym trybie (nawet bez szyfrowania partycji) wymaga użycia ekranu i klawiatury, aby manualnie wybrać czwartą lub piątą opcję w menu startowym - co jest z reguły bezproblemowe na laptopie, ale już może stanowić poważny problem na komputerze stacjonarnym działającym w trybie headless.
+
+### Wersja 32- czy 64-bitowa?
 
 Jeśli Twoja wybrana platforma ma 3 GB RAM lub mniej, a masz dla niej wybór pomiędzy 32- i 64-bitowym systemem operacyjnym, wybierz [wersję 32-bitową](https://www.lubby.org/ebooks/memory/32bit.htm), gdyż zarządza ona dużo efektywniej tak niewielką ilością pamięci. System 64-bitowy opłaca się dopiero od 4 GB RAM.
 
