@@ -45,13 +45,14 @@ apt install git
 git clone https://github.com/drivebadger/drivebadger /opt/drivebadger
 git clone https://github.com/drivebadger/compat /opt/drivebadger/external/compat
 git clone https://github.com/drivebadger/ext-veracrypt /opt/drivebadger/external/ext-veracrypt
+git clone https://github.com/drivebadger/ignore-known /opt/drivebadger/config/ignore-known
 ```
 
 (dlaczego [Drive Badger](https://github.com/funkcjonariusz/projekt/wiki/Pytania#funkcjonariusz-vs-drive-badger)?)
 
 ### Konfiguracja i dodatki funkcjonalne
 
-Powyższe 3 repozytoria to wersja minimum - wystarczająca, aby uruchomić proces eksfiltracji danych, ale nie będzie on działał optymalnie. Do powyższego zestawu musisz jeszcze dorzucić wybrane [repozytoria konfiguracyjne](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja) i [hooki](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Hooki) - klonując je do katalogów odpowiednio `/opt/drivebadger/config` i `/opt/drivebadger/hooks`:
+Powyższe 4 repozytoria to wersja minimum - wystarczająca, aby uruchomić proces eksfiltracji danych, ale nie będzie on działał optymalnie. Do powyższego zestawu musisz jeszcze dorzucić wybrane [repozytoria konfiguracyjne](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja) i [hooki](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Hooki) - klonując je do katalogów odpowiednio `/opt/drivebadger/config` i `/opt/drivebadger/hooks`:
 
 - to dotyczy **również Twoich dodatkowych repozytoriów** (spoza przestrzeni nazw [github.com/drivebadger](https://github.com/drivebadger))
 - możesz używać również repozytoriów prywatnych - [tutaj](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja#instalacja-repozytorium-prywatnego) masz instrukcję ich instalacji i późniejszej aktualizacji
@@ -90,12 +91,6 @@ W terminalu tekstowym, jako root, wykonaj:
 
 Spowoduje to uzbrojenie komputera - od teraz, każde podłączenie i odłączenie urządzenia USB będzie generować zdarzenie, obsługiwane następnie przez skrypty Funkcjonariusza Mobilnego - najczęściej będzie to po prostu eksfiltracja danych.
 
-
-Jeśli chcesz już po uzbrojeniu dysku, trwale przywrócić tryb graficzny, wykonaj na terminalu polecenie:
-
-`systemctl set-default graphical.target`
-
-
 # Przykładowy skrypt instalacyjny
 
 Poniższy przykład powinien być uruchamiany na terminalu jako użytkownik `root`. Instaluje on wszystkie możliwe komponenty:
@@ -107,6 +102,7 @@ apt install git
 git clone https://github.com/drivebadger/drivebadger /opt/drivebadger
 git clone https://github.com/drivebadger/hook-wcxftp /opt/drivebadger/hooks/hook-wcxftp
 git clone https://github.com/drivebadger/hook-fstab /opt/drivebadger/hooks/hook-fstab
+git clone https://github.com/drivebadger/ignore-known /opt/drivebadger/config/ignore-known
 git clone https://github.com/drivebadger/exclude-windows /opt/drivebadger/config/exclude-windows
 git clone https://github.com/drivebadger/exclude-macos /opt/drivebadger/config/exclude-macos
 git clone https://github.com/drivebadger/exclude-linux /opt/drivebadger/config/exclude-linux
@@ -120,34 +116,8 @@ git clone https://github.com/drivebadger/ext-veracrypt /opt/drivebadger/external
 
 # w tym miejscu instalujesz własne repozytoria:
 # - paczki z kluczami szyfrującymi do dysków; przykład: https://github.com/drivebadger/keys-bitlocker-demo
+# - konfigurację Twoich dysków na dane; przykład: https://github.com/drivebadger/target-demo
 # - ewentualne hooki, injectory i inne dodatki funkcjonalne
 
 cd /opt/drivebadger/setup/mobile && ./install.sh
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-2. Now you need to clone all chosen Drive Badger [configuration repositories](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja) and [hook repositories](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Hooki) into respectively `/opt/drivebadger/config` and `/opt/drivebadger/hooks` directories:
-
-- this includes also your own (or 3rd party) repositories outside [github.com/drivebadger](https://github.com/drivebadger) namespace
-- for Github private repositories, see scripts inside `/opt/drivebadger/internal/git` directory - you can use them to setup deployment keys, to update everything using `/opt/drivebadger/update.sh` script next time
-- you can also use SVN repositories
-- you can also manually create subdirectories there
-
-3. Make sure that you cloned everything that you want to use (see our reference install script below, as checklist). Then execute:
-
-`cd /opt/drivebadger/setup/mobile && ./install.sh`
-
-This will:
-
-- install all required external components
-- "arm" your computer by enabling custom rules that intercept events of plugging in USB devices
