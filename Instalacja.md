@@ -29,7 +29,7 @@ Decydując się na użycie Kali Linuxa masz dwie możliwości:
 - stworzyć na tym dysku dodatkową, trzecią, [szyfrowaną partycję](https://www.kali.org/docs/usb/usb-persistence/) na dane
 - każdorazowo uruchamiać system z tego dysku w trybie Live USB Encrypted Persistence (prawie identycznie jak w przypadku [Funkcjonariusza](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Jak-zacz%C4%85%C4%87%3F), tyle że w kolejnych krokach zamiast Funkcjonariusza musisz zainstalować Funkcjonariusza Mobilnego)
 
-Ten drugi tryb daje Ci największe możliwości: Kali Linux pracuje tak samo jak gdyby był normalnie zainstalowany na komputerze, pozwalając też na zaszyfrowanie partycji z danymi (co w ogóle nie jest możliwe na Raspberry Pi).
+Ten drugi tryb daje Ci największe możliwości: Kali Linux pracuje tak samo jak gdyby był normalnie zainstalowany na komputerze, pozwalając też na **zaszyfrowanie partycji z danymi** (co w ogóle nie jest możliwe na Raspberry Pi).
 
 Z drugiej strony, uruchamianie Kali Linuxa w tym trybie (nawet bez szyfrowania partycji) wymaga użycia ekranu i klawiatury, aby manualnie wybrać czwartą lub piątą opcję w menu startowym - co jest z reguły bezproblemowe na laptopie, ale już może stanowić poważny problem na komputerze stacjonarnym działającym w trybie headless.
 
