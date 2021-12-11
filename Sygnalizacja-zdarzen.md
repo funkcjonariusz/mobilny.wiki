@@ -45,21 +45,33 @@ Każdy sterownik posiada moduł tłumaczący zdarzenia emitowane przez Funkcjona
 ```
 $events = array (
     "shutdown"                                 => array(-1, "off"),
-
     "ready"                                    => array(0, "yellow"),
     "target_ready"                             => array(0, "green"),
     "target_disconnected"                      => array(0, "yellow"),
-
     "media_device_detected"                    => array(7, "green"),
     "media_device_processed"                   => array(7, "off"),
-
     "operation_started"                        => array(-2, "green"),
     "operation_finished"                       => array(-2, "off"),
 );
 ```
 
+Gdzie same nazwy kolorów poszczególnych diod LED są następnie tłumaczone na składowe kolorów:
 
-So slot 0 is simply the first LED pixel or first line or text, slot 1 is second LED pixel and so on.
+```
+$colors = array (
+    "off"    => array(  0,   0,   0),
+    "red"    => array(255,   0,   0),
+    "green"  => array(  0, 255,   0),
+    "blue"   => array(  0,   0, 255),
+    "orange" => array(255,  30,   0),
+    "yellow" => array(255,  70,   0),
+    "purple" => array(255,   0, 255),
+    "white"  => array(255, 255, 255),
+);
+```
+
+
+
 
 
 ## Global and per-partition events
