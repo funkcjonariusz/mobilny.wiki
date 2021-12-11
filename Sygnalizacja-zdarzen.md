@@ -31,14 +31,33 @@ Najprostszą metodą kontroli tego typu zdarzeń będąc w terenie, potencjalnie
 
 Funkcjonariusz Mobilny obsługuje wiele różnych modeli wyświetlaczy, o bardzo różnych możliwościach, a nawet różnych filozofiach działania. Interfejs do obsługi wyświetlaczy został przygotowany w taki sposób, aby umożliwić łatwą implementację obsługi kolejnych modeli, niezależnie od sposobu wyświetlania przez nie danych.
 
+Dlatego też wymagania wobec każdego wyświetlacza są bardzo proste i zarazem bardzo ogólne: musi obsługiwać od 8 do 10 niezależnych kanałów, gdzie każdy kanał jest reprezentowany przez:
 
+- wielokolorową diodę LED
+- kolumnę jednokolorowych diod LED
+- wiersz tekstu na wyświetlaczu LCD (lub LED, eInk i dowolnym innym)
+- inny sposób sygnalizacji, który jest w stanie pokazać przynajmniej 6 różnych stanów (w tym stan domyślny - wyłączony)
 
+Kanały są numerowane od 0 (do 7..8..9). W przypadku wymienionych wyżej wyświetlaczy, kanałem 0 jest pierwsza dioda LED albo pierwszy wiersz tekstu.
 
-While there multiple different display devices supported, where each of them has completely different capatilibies, there is a common idea of slots. Each device needs to display from 8 to 10 slots, counted from 0 to 7/8/9, where each slot is represented as:
+Każdy sterownik posiada moduł tłumaczący zdarzenia emitowane przez Funkcjonariusza Mobilnego na konkretne możliwości danego urządzenia - dla wyświetlacza Waveshare True color RGB LED HAT wygląda to następująco:
 
-- multi-color LED pixel
-- LED column in a matrix LED display
-- text row on LCD display
+```
+$events = array (
+    "shutdown"                                 => array(-1, "off"),
+
+    "ready"                                    => array(0, "yellow"),
+    "target_ready"                             => array(0, "green"),
+    "target_disconnected"                      => array(0, "yellow"),
+
+    "media_device_detected"                    => array(7, "green"),
+    "media_device_processed"                   => array(7, "off"),
+
+    "operation_started"                        => array(-2, "green"),
+    "operation_finished"                       => array(-2, "off"),
+);
+```
+
 
 So slot 0 is simply the first LED pixel or first line or text, slot 1 is second LED pixel and so on.
 
@@ -62,3 +81,7 @@ Per-partition events (slots 1 to 7..9):
 - `operation_finished` - partition exfiltration is done
 
 This way, if you connect a modern Windows drive with many hidden/recovery/reserved partitions, you will always properly see, which operations are done, and which are still in progress.
+
+# Kwestie techniczne
+## Złącza i kompatybilność
+## Sterowniki natywne i oparte na buforowaniu ramek obrazu
