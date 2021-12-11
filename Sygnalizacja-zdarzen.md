@@ -116,6 +116,19 @@ W tej chwili obsługiwane są wyświetlacze używające 3 typów złącz:
 
 ## Sterowniki natywne i oparte na buforowaniu ramek obrazu
 
+Większość wyświetlaczy jest sterowana natywnie, tj. program sterujący bezpośrednio "każe" wyświetlaczowi np. zapalić konkretną diodę LED na konkretną składową kolorów, albo narysować jakąś figurę geometryczną (w tym literę/cyfrę) na wyświetlaczu LCD.
+
+Natomiast niektóre wyświetlacze oparte są na koncepcji bufora ramki obrazu (ang. [framebuffer](https://en.wikipedia.org/wiki/Framebuffer)) - innymi słowy, działają jako monitor, pokazujący obraz z wyjścia HDMI. Wyświetlacze takie - zwłaszcza modele obsługujące dodatkowo dotyk, albo chociaż mające dodatkowe przyciski - są świetnym rozwiązaniem dla tzw. kiosków interaktywnych (biletomatów, interfejsów do zamawiania jedzenia w lokalach typu McDonald itp.). Natomiast mają one jedną zasadniczą wadę: system musi działać w trybie graficznym, z automatycznym logowaniem domyślnego użytkownika po starcie systemu i automatycznym startem aplikacji do obsługi kiosku.
+
+Funkcjonariusz Mobilny działa całkiem inaczej: cały system działa w trybie headless, a więc bez żadnego interfejsu graficznego, w maksymalnie okrojonej wersji, a obsługa podłączanych urządzeń odbywa się całkowicie w tle, za pośrednictwem mechanizmu `systemd`. Przez co wyświetlacze oparte na buforze ramki nie są w stanie normalnie działać.
+
+Dlatego też są obsługiwane w całkiem inny sposób:
+- każda zmiana wyświetlanego obrazu najpierw zapisywana jest w buforze
+- następnie za każdym razem generowany jest nowy obrazek, odwzorowujący całą zawartość ekranu
+- następnie jest on kopiowany z pliku na urządzenie `/dev/fb1`
+
+Takie podejście jak najbardziej działa, natomiast z oczywistych względów jest mało wydajne i spowalnia działanie Funkcjonariusza Mobilnego. Dlatego raczej odradzamy używanie tego typu wyświetlaczy (jeśli masz do wyboru model natywny).
+
 ## Co jeśli dysk ma więcej niż 7..9 partycji?
 ## Co jeśli podłączymy kilka dysków jednocześnie?
 ## Co jeśli podłączymy kilka urządzeń MTP/PTP jednocześnie?
