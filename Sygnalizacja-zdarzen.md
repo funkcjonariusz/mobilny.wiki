@@ -70,7 +70,7 @@ $colors = array (
 );
 ```
 
-# Zdarzenia globalne i per-partycja
+# Zdarzenia globalne, per-urządzenie i per-partycja
 
 Na chwilę obecną zdefiniowanych jest 8 typów zdarzeń, z których połowa jest globalna (zawsze obsługiwana przez kanał 0), a druga połowa związana jest z eksfiltrowanymi urządzeniami i partycjami na nich - poszczególne partycje obsługiwane są przez poszczególne kanały, licząc od kanału 1. Dzięki temu prosty wyświetlacz z 8 diodami LED jest w stanie pokazywać stan realizacji 7 równoległych operacji eksfiltracji danych.
 
@@ -81,17 +81,42 @@ Zdarzenia globalne (kanał 0):
 - `target_ready` - Twój dysk docelowy na dane został podłączony i prawidłowo rozpoznany
 - `target_disconnected` - Twój dysk został odłączony, urządzenie przeszło w tryb ["fallback storage"](Polecany-sprzet#eksfiltracja-danych-na-kart%C4%99-pami%C4%99ci---kiedy-to-ma-sens)
 
-Zdarzenia per-partycja (kanały od 1 do 7..9):
+Zdarzenia per-urządzenie (ostatni dostępny kanał):
 
 - `media_device_detected` - wykryto podłączone urządzenie MTP/PTP (komórkę, tablet, aparat cyfrowy itp.), Funkcjonariusz Mobilny rozpoczął jego eksfiltrację (to i następne zdarzenie jest pokazywane zawsze przez **ostatni kanał**)
 - `media_device_processed` - eksfiltracja urządzenia MTP/PTP została zakończona, można je odłączyć
+
+Zdarzenia per-partycja (kanały od 1 do 7..9):
+
 - `operation_started` - wykryto podłączony dysk twardy, pen drive lub inne urządzenie klasy USB Mass Storage, Funkcjonariusz Mobilny rozpoczął jego eksfiltrację (to i następne zdarzenie jest emitowane osobno dla każdej partycji: pierwsza partycja na kanale 1, druga na kanale 2 itd.)
 - `operation_finished` - eksfiltracja danej partycji została zakończona (nadal mogą trwać operacje na innych partycjach)
 
-
-
-This way, if you connect a modern Windows drive with many hidden/recovery/reserved partitions, you will always properly see, which operations are done, and which are still in progress.
+Dzięki takiemu podziałowi, podłączając duży dysk twardy, z wieloma partycjami (w tym ukrytymi/zarezerwowanymi partycjami Windows), zawsze prawidłowo widzisz, które partycje są jeszcze przetwarzane, a które zostały już zakończone.
 
 # Kwestie techniczne
+
 ## Złącza i kompatybilność
+
+W tej chwili obsługiwane są wyświetlacze używające 3 typów złącz:
+
+1. [GPIO dla Raspberry Pi](https://botland.com.pl/blog/wyprowadzenia-gpio-raspberry-pi-jak-to-dziala/):
+- jest to 40-pinowe złącze szpilkowe, które znajdziesz na krawędzi płytki
+- obejmuje ono 3 różne interfejsy sterujące urządzeniami zewnętrznymi: I2C, SPI i UART
+- złącze to jest kompatybilne z każdym modelem Raspberry Pi począwszy od B+, oraz z wieloma klonami innych firm
+- większość obsługiwanych wyświetlaczy korzysta właśnie z tego złącza
+- płytki Raspberry Pi sprzedawane są w dwóch wersjach: z wlutowanym konektorem szpilkowym lub bez niego - zwróć uwagę na wersję, którą kupujesz
+
+2. [GPIO dla NanoPi NEO/NEO2](http://wiki.friendlyarm.com/wiki/index.php/WiringNP:_NanoPi_NEO/NEO2/Air_GPIO_Programming_with_C):
+- jest to również złącze szpilkowe, działające na niemalże identycznych zasadach jak to dla Raspberry Pi, z podobnymi interfejsami komunikacyjnymi - jednakże z uwagi na poziom miniaturyzacji platformy NanoPi, nie jest ono bezpośrednio kompatybilne (ani rozmiarem, ani wyprowadzeniami, ani szczegółowym działaniem interfejsów)
+- natomiast dla [programistów języka Python](http://wiki.friendlyarm.com/wiki/index.php/RPi.GPIO_:_NanoPi_NEO/NEO2/Air_GPIO_Programming_with_Python), producent przygotował wersję biblioteki GPIO kompatybilną z Raspberry Pi na poziomie tego języka
+- obecnie z tego złącza korzysta tylko wyświetlacz BakeBit NanoHat OLED, zintegrowany z [polecaną przez nas](Polecany-sprzet#do-dzia%C5%82ania-w-pe%C5%82nym-ukryciu-nanopi-neo2--bakebit-nanohat-oled) platformą NanoPi-NEO2
+
+3. USB
+
+
+
 ## Sterowniki natywne i oparte na buforowaniu ramek obrazu
+
+## Co jeśli dysk ma więcej niż 7..9 partycji?
+## Co jeśli podłączymy kilka dysków jednocześnie?
+## Co jeśli podłączymy kilka urządzeń MTP/PTP jednocześnie?
