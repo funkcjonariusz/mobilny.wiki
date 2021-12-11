@@ -148,4 +148,6 @@ Natomiast interfejs do obsługi wyświetlaczy obsługuje tylko numery partycji, 
 
 Funkcjonariusz Mobilny obsługuje wiele jednocześnie podłączonych urządzeń [MTP](https://en.wikipedia.org/wiki/Media_Transfer_Protocol) i [PTP](https://en.wikipedia.org/wiki/Picture_Transfer_Protocol) - przynajmniej teoretycznie, gdyż różne urządzenia w bardzo różny sposób implementują protokoły MTP i PTP, w konsekwencji niektóre urządzenia blokują cały protokół. Niemniej jednak, zawsze możliwe jest jednoczesne podłączenie przynajmniej po jednym urządzeniu obu tych typów.
 
+Natomiast interfejs do obsługi wyświetlaczy obsługuje wszystkie takie urządzenia na jednym (ostatnim dostępnym) kanale - więc jeśli podłączysz ich kilka jednocześnie, zdarzenia dotyczące poszczególnych urządzeń "pomieszają się" na wyświetlaczu, co może skutkować wprowadzaniem Cię w błąd co do stanu operacji.
 
+Podobnie w przypadku jednoczesnej eksfiltracji urządzeń MTP/PTP i dysku twardego mającego od 8..10 partycji wzwyż - zdarzenia "pomieszają się" na wyświetlaczu, natomiast same operacje będą prowadzone bez żadnych komplikacji.
