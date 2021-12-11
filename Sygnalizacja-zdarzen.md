@@ -123,7 +123,8 @@ Natomiast niektóre wyświetlacze oparte są na koncepcji bufora ramki obrazu (a
 Funkcjonariusz Mobilny działa całkiem inaczej: cały system działa w trybie headless, a więc bez żadnego interfejsu graficznego, w maksymalnie okrojonej wersji, a obsługa podłączanych urządzeń odbywa się całkowicie w tle, za pośrednictwem mechanizmu `systemd`. Przez co wyświetlacze oparte na buforze ramki nie są w stanie normalnie działać.
 
 Dlatego też są obsługiwane w całkiem inny sposób:
-- każda zmiana wyświetlanego obrazu najpierw zapisywana jest w buforze
+- przy każdej zmianie wyświetlanego obrazu, najpierw odczytywany jest z dysku plik z buforem poprzedniej zawartości
+- zmiana nanoszona jest na ten bufor i ponownie zapisywana do pliku
 - następnie za każdym razem generowany jest nowy obrazek, odwzorowujący całą zawartość ekranu
 - następnie jest on kopiowany z pliku na urządzenie `/dev/fb1`
 
