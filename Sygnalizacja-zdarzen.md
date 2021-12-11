@@ -13,7 +13,7 @@ Funkcjonariusz Mobilny został zaprojektowany do działania w trybie "headless",
 
 [To repozytorium](https://github.com/drivebadger/ext-mobile-drivers) zawiera najnowszą listę sterowników i ich dokumentacji.
 
-## Idea
+# Idea
 
 Eksfiltracja danych jest czasochłonna, zwłaszcza jeśli jest prowadzona na relatywnie powolnym urządzeniu, zamiast na normalnym komputerze. Dlatego też kluczowa jest wiedza, co się aktualnie dzieje na Twoim urządzeniu:
 
@@ -27,7 +27,7 @@ Najprostszą metodą kontroli tego typu zdarzeń będąc w terenie, potencjalnie
 <img src="https://m.media-amazon.com/images/I/710Azn2ePJL._AC_SL1024_.jpg" width="300">
 
 
-## Kanały
+# Kanały
 
 Funkcjonariusz Mobilny obsługuje wiele różnych modeli wyświetlaczy, o bardzo różnych możliwościach, a nawet różnych filozofiach działania. Interfejs do obsługi wyświetlaczy został przygotowany w taki sposób, aby umożliwić łatwą implementację obsługi kolejnych modeli, niezależnie od sposobu wyświetlania przez nie danych.
 
@@ -70,27 +70,25 @@ $colors = array (
 );
 ```
 
+# Zdarzenia globalne i per-partycja
+
+Na chwilę obecną zdefiniowanych jest 8 typów zdarzeń, z których połowa jest globalna (zawsze obsługiwana przez kanał 0), a druga połowa związana jest z eksfiltrowanymi urządzeniami i partycjami na nich - poszczególne partycje obsługiwane są przez poszczególne kanały, licząc od kanału 1. Dzięki temu prosty wyświetlacz z 8 diodami LED jest w stanie pokazywać stan realizacji 7 równoległych operacji eksfiltracji danych.
+
+Zdarzenia globalne (kanał 0):
+
+- `shutdown` - wyłączenie całego wyświetlacza (np. wygaszenie wszystkich diod LED), przygotowanie do wyłączenia całego urządzenia
+- `ready` - urządzenie się prawidłowo uruchomiło, Funkcjonariusz Mobilny jest gotowy do pracy
+- `target_ready` - Twój dysk docelowy na dane został podłączony i prawidłowo rozpoznany
+- `target_disconnected` - Twój dysk został odłączony, urządzenie przeszło w tryb ["fallback storage"](Polecany-sprzet#eksfiltracja-danych-na-kart%C4%99-pami%C4%99ci---kiedy-to-ma-sens)
+
+Zdarzenia per-partycja (kanały od 1 do 7..9):
+
+- `media_device_detected` - wykryto podłączone urządzenie MTP/PTP (komórkę, tablet, aparat cyfrowy itp.), Funkcjonariusz Mobilny rozpoczął jego eksfiltrację (to i następne zdarzenie jest pokazywane zawsze przez **ostatni kanał**)
+- `media_device_processed` - eksfiltracja urządzenia MTP/PTP została zakończona, można je odłączyć
+- `operation_started` - wykryto podłączony dysk twardy, pen drive lub inne urządzenie klasy USB Mass Storage, Funkcjonariusz Mobilny rozpoczął jego eksfiltrację (to i następne zdarzenie jest emitowane osobno dla każdej partycji: pierwsza partycja na kanale 1, druga na kanale 2 itd.)
+- `operation_finished` - eksfiltracja danej partycji została zakończona (nadal mogą trwać operacje na innych partycjach)
 
 
-
-
-## Global and per-partition events
-
-There are exactly 8 types of events, from which some are global (mapped to slot 0), while others are related to exfiltrated devices - where slot number is mapped to partition number. Thanks to it, a simple 8 LED display can show stages of up to 7 parallel operations.
-
-Global events (slot 0):
-
-- `shutdown` - turn of all display, disable all LED pixels etc., depending on device type
-- `ready` - Mobile Badger device is ready to work after boot
-- `target_ready` - target drive was connected, recognized and mounted
-- `target_disconnected` - target drive was disconnected, fallback drive will be used
-
-Per-partition events (slots 1 to 7..9):
-
-- `media_device_detected` - MTP/PTP device was detected, and its exfiltration is about to start; represented by **last slot**
-- `media_device_processed` - MTP/PTP exfiltration is done
-- `operation_started` - hard drive was detected, and its exfiltration is about to start; each partition gets its own event, eg. `/dev/sdb1` is mapped to slot 1, `/dev/sdb2` mapped to slot 2 and so on
-- `operation_finished` - partition exfiltration is done
 
 This way, if you connect a modern Windows drive with many hidden/recovery/reserved partitions, you will always properly see, which operations are done, and which are still in progress.
 
