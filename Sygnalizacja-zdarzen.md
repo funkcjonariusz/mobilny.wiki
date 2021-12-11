@@ -131,5 +131,14 @@ Dlatego też są obsługiwane w całkiem inny sposób:
 Takie podejście jak najbardziej działa, natomiast z oczywistych względów jest mało wydajne i spowalnia działanie Funkcjonariusza Mobilnego. Dlatego raczej odradzamy używanie tego typu wyświetlaczy (jeśli masz do wyboru model natywny).
 
 ## Co jeśli dysk ma więcej niż 7..9 partycji?
+
+Funkcjonariusz Mobilny obsługuje wyświetlacze mające od 8 do 10 kanałów, z czego kanał 0 jest zarezerwowany dla zdarzeń globalnych - a więc dla zdarzeń per-partycja pozostaje od 7 do 9 kanałów, w tym na ostatnim pokazywane są również zdarzenia związane z urządzeniami MTP i PTP (czyli telefonami, tabletami, aparatami cyfrowymi itp.).
+
+Jeśli podłączony dysk twardy (pen drive itp.) ma więcej niż 7..9 partycji:
+- eksfiltracja wszystkich partycji będzie działać dokładnie tak samo, niezależnie od ich ilości
+- partycje o numerach od 8..10 wzwyż po prostu nie będą w żaden sposób obsługiwane przez wyświetlacz
+
 ## Co jeśli podłączymy kilka dysków jednocześnie?
+
+
 ## Co jeśli podłączymy kilka urządzeń MTP/PTP jednocześnie?
