@@ -44,14 +44,14 @@ Każdy sterownik posiada moduł tłumaczący zdarzenia emitowane przez Funkcjona
 
 ```
 $events = array (
-    "shutdown"                                 => array(-1, "off"),
-    "ready"                                    => array(0, "yellow"),
-    "target_ready"                             => array(0, "green"),
-    "target_disconnected"                      => array(0, "yellow"),
-    "media_device_detected"                    => array(7, "green"),
-    "media_device_processed"                   => array(7, "off"),
-    "operation_started"                        => array(-2, "green"),
-    "operation_finished"                       => array(-2, "off"),
+    "shutdown"                => array(-1, "off"),
+    "ready"                   => array(0, "yellow"),
+    "target_ready"            => array(0, "green"),
+    "target_disconnected"     => array(0, "yellow"),
+    "media_device_detected"   => array(7, "green"),
+    "media_device_processed"  => array(7, "off"),
+    "operation_started"       => array(-2, "green"),
+    "operation_finished"      => array(-2, "off"),
 );
 ```
 
