@@ -26,7 +26,6 @@ Najprostszą metodą kontroli tego typu zdarzeń będąc w terenie, potencjalnie
 
 <img src="https://m.media-amazon.com/images/I/710Azn2ePJL._AC_SL1024_.jpg" width="300">
 
-
 # Kanały
 
 Funkcjonariusz Mobilny obsługuje wiele różnych modeli wyświetlaczy, o bardzo różnych możliwościach, a nawet różnych filozofiach działania. Interfejs do obsługi wyświetlaczy został przygotowany w taki sposób, aby umożliwić łatwą implementację obsługi kolejnych modeli, niezależnie od sposobu wyświetlania przez nie danych.
@@ -108,12 +107,12 @@ W tej chwili obsługiwane są wyświetlacze używające 3 typów złącz:
 
 2. [GPIO dla NanoPi NEO/NEO2](http://wiki.friendlyarm.com/wiki/index.php/WiringNP:_NanoPi_NEO/NEO2/Air_GPIO_Programming_with_C):
 - jest to również złącze szpilkowe, działające na niemalże identycznych zasadach jak to dla Raspberry Pi, z podobnymi interfejsami komunikacyjnymi - jednakże z uwagi na poziom miniaturyzacji platformy NanoPi, nie jest ono bezpośrednio kompatybilne (ani rozmiarem, ani wyprowadzeniami, ani szczegółowym działaniem interfejsów)
-- natomiast dla [programistów języka Python](http://wiki.friendlyarm.com/wiki/index.php/RPi.GPIO_:_NanoPi_NEO/NEO2/Air_GPIO_Programming_with_Python), producent przygotował wersję biblioteki GPIO kompatybilną z Raspberry Pi na poziomie tego języka
+- natomiast dla programistów języka Python, producent przygotował [wersję biblioteki GPIO](http://wiki.friendlyarm.com/wiki/index.php/RPi.GPIO_:_NanoPi_NEO/NEO2/Air_GPIO_Programming_with_Python) kompatybilną z Raspberry Pi na poziomie tego języka
 - obecnie z tego złącza korzysta tylko wyświetlacz BakeBit NanoHat OLED, zintegrowany z [polecaną przez nas](Polecany-sprzet#do-dzia%C5%82ania-w-pe%C5%82nym-ukryciu-nanopi-neo2--bakebit-nanohat-oled) platformą NanoPi-NEO2
 
-3. USB
-
-
+3. USB:
+- obecnie dostępny jest tylko sterownik dla wyświetlacza [BlinkStick Strip](https://www.blinkstick.com/products/blinkstick-strip), natomiast można go bardzo łatwo dostosować do innych modeli [BlinkStick](https://www.blinkstick.com/)
+- zasadniczą przewagą wyświetlaczy USB jest możliwość ich podłączania i odłączania w trakcie działania Funkcjonariusza Mobilnego - można nawet równolegle podłączyć kilka sztuk, np. przełączając się z jednego na drugi (np. z wersji mobilnej na wersję zakamuflowaną w desce rozdzielczej samochodu)
 
 ## Sterowniki natywne i oparte na buforowaniu ramek obrazu
 
