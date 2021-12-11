@@ -2,28 +2,27 @@ Funkcjonariusz Mobilny został zaprojektowany do działania w trybie "headless",
 
 | Model | Instalacja | Komentarze |
 | --------------- | ---------- | ----- |
-| [Adafruit PiTFT 2.2/2.8 inch LCD](https://learn.adafruit.com/adafruit-2-2-pitft-hat-320-240-primary-display-for-raspberry-pi) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/adafruit-pitft-2x-lcd) | framebuffer-based |
+| [Adafruit PiTFT 2.2/2.8 inch LCD](https://learn.adafruit.com/adafruit-2-2-pitft-hat-320-240-primary-display-for-raspberry-pi) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/adafruit-pitft-2x-lcd) | sterownik oparty na buforowaniu ramek |
 | [BakeBit NanoHat OLED](http://wiki.friendlyarm.com/wiki/index.php/NanoHat_OLED) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/bakebit-nanohat-oled) | dla [NanoPi NEO/NEO2](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2), nie obsługuje Raspberry Pi |
 | [BlinkStick Strip](https://www.blinkstick.com/products/blinkstick-strip) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/blinkstick-strip) | podłączany przez USB zamiast GPIO; nasz wybór |
 | [Pimoroni Blinkt!](https://learn.pimoroni.com/tutorial/sandyj/getting-started-with-blinkt) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/pimoroni-blinkt) | nasz wybór |
 | [Pimoroni Scroll HAT Mini](https://shop.pimoroni.com/products/scroll-hat-mini) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/pimoroni-scroll-hat-mini) |  |
-| [Uctronics 3.5 inch Touchscreen](https://www.uctronics.com/display/uctronics-3-5-inch-touchscreen-for-raspberry-pi-with-case.html) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/uctronics-35inch-lcd) | framebuffer-based; raczej unikaj tego modelu |
+| [Uctronics 3.5 inch Touchscreen](https://www.uctronics.com/display/uctronics-3-5-inch-touchscreen-for-raspberry-pi-with-case.html) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/uctronics-35inch-lcd) | sterownik oparty na buforowaniu ramek; raczej unikaj tego modelu |
 | [Waveshare 1.44inch LCD display HAT](https://www.waveshare.com/1.44inch-lcd-hat.htm) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/waveshare-144inch-lcd-hat) |  |
 | [Waveshare True color RGB LED HAT](https://www.waveshare.com/rgb-led-hat.htm) | [instrukcja](https://github.com/drivebadger/ext-mobile-drivers/tree/master/waveshare-rgb-led-hat) |  |
 
 [To repozytorium](https://github.com/drivebadger/ext-mobile-drivers) zawiera najnowszą listę sterowników i ich dokumentacji.
 
+## Idea
 
-## The idea
+Eksfiltracja danych jest czasochłonna, zwłaszcza jeśli jest prowadzona na relatywnie powolnym urządzeniu, zamiast na normalnym komputerze. Dlatego też kluczowa jest wiedza, co się aktualnie dzieje na Twoim urządzeniu:
 
-Data exfiltration takes time, especially when run on relatively slow device, instead on a normal computer. Therefore it is crucial to know, what is actually happening with this device:
+- czy podłączony dysk został prawidłowo rozpoznany?
+- czy udało się dopasować prawidłowy klucz odzyskiwania do podłączonego zaszyfrowanego dysku?
+- czy proces eksfiltracji nadal działa, czy już zakończył działanie?
+- inne ważne zdarzenia?
 
-- was the attached target drive properly recognized?
-- was the user drive properly recognized and decrypted?
-- is the exfiltration still running, or already finished?
-- any other important events?
-
-The easiest way to handle this, especially in the field use, is to use simple LED interface, that will show such event using multiple LED colors, eg.:
+Najprostszą metodą kontroli tego typu zdarzeń będąc w terenie, potencjalnie wśród osób, które nie powinny wiedzieć, co właściwie robisz, jest użycie prostego wyświetlacza LED, który za pomocą kilku kolorowych diod pokaże w dyskretny sposób, co się akurat dzieje z urządzeniem:
 
 <img src="https://m.media-amazon.com/images/I/710Azn2ePJL._AC_SL1024_.jpg" width="300">
 
