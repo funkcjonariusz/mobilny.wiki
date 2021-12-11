@@ -145,3 +145,7 @@ Funkcjonariusz Mobilny może eksfiltrować wiele urządzeń typu USB Mass Storag
 Natomiast interfejs do obsługi wyświetlaczy obsługuje tylko numery partycji, bez identyfikatorów dysków - więc jeśli podłączysz ich kilka jednocześnie, zdarzenia dotyczące partycji na różnych dyskach "pomieszają się" na wyświetlaczu, co może skutkować wprowadzaniem Cię w błąd co do stanu operacji - np. eksfiltracja partycji 2 na dysku 1 się już zakończyła, więc dioda na kanale 2 zgasła - ale eksfiltracja partycji 2 na dysku 2 nadal trwa i nie jest to w żaden sposób sygnalizowane.
 
 ## Co jeśli podłączymy kilka urządzeń MTP/PTP jednocześnie?
+
+Funkcjonariusz Mobilny obsługuje wiele jednocześnie podłączonych urządzeń [MTP](https://en.wikipedia.org/wiki/Media_Transfer_Protocol) i [PTP](https://en.wikipedia.org/wiki/Picture_Transfer_Protocol) - przynajmniej teoretycznie, gdyż różne urządzenia w bardzo różny sposób implementują protokoły MTP i PTP, w konsekwencji niektóre urządzenia blokują cały protokół. Niemniej jednak, zawsze możliwe jest jednoczesne podłączenie przynajmniej po jednym urządzeniu obu tych typów.
+
+
