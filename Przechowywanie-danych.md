@@ -35,7 +35,7 @@ FFFF-FFFF
 Partycje zdefiniowane w tych plikach (może być ich wiele, dostarczonych przez kilka odrębnych repozytoriów) będą kompletnie ignorowane przez Funkcjonariusza Mobilnego.
 
 Dostępne są 2 gotowe, publiczne repozytoria z plikami `ignore.uuid`:
-- [ignore-known](https://github.com/drivebadger/ignore-known) - lista realnych, dobrze znanych identyfikatorów UUID różnych wersji partycji z Kali Linuxem Live (nie ma sensu eksfiltrować gotowych obrazów ISO) - repozytorium to jest domyślnie instalowane przez [przykładowy skrypt instalacyjny](Instalacja#przyk%C5%82adowy-skrypt-instalacyjny)
+- [ignore-known](https://github.com/drivebadger/ignore-known) - lista realnych, dobrze znanych identyfikatorów UUID różnych wersji partycji z Kali Linuxem Live (nie ma sensu tracić czasu na eksfiltrację gotowych obrazów ISO ze znaną zawartością) - repozytorium to jest domyślnie instalowane przez [przykładowy skrypt instalacyjny](Instalacja#przyk%C5%82adowy-skrypt-instalacyjny)
 - [target-demo](https://github.com/drivebadger/target-demo) - repozytorium demonstracyjne (nie powinieneś go bezpośrednio instalować, ale przygotować na jego podstawie własne repozytorium prywatne), pokazujące jak skonfigurować swoje własne urządzenia z Funkcjonariuszem i Funkcjonariuszem Mobilnym
 
 # Pliki `target.uuid`
