@@ -4,7 +4,7 @@ Funkcjonariusz Mobilny zapisuje eksfiltrowane dane:
 
 # Jak działa wykrywanie podłączanych dysków
 
-Kiedy urządzenie klasy USB Mass Storage jest podłączane (lub odłączane) do komputera z Linuxem, jądro generuje całą serię różnych zdarzeń, które mechanizm `udev` przetwarza za pomocą reguł i we współpracy z demonem `systemd` konfiguruje odpowiednie interfejsy - np. pliki urządzeń w katalogu `/dev`, czy linki symboliczne w różnych katalogach.
+Kiedy urządzenie klasy USB Mass Storage jest podłączane (lub odłączane) do komputera z Linuxem, jądro generuje całą serię różnych zdarzeń, które mechanizm `udev` przetwarza za pomocą [reguł](https://morfikov.github.io/post/udev-czyli-jak-pisac-reguly-dla-urzadzen/) i we współpracy z demonem `systemd` konfiguruje odpowiednie interfejsy - np. pliki urządzeń w katalogu `/dev`, czy linki symboliczne w różnych katalogach.
 
 Konkretnie w przypadku podsystemu "usb" i zdarzeń "add", dodawane są linki symboliczne dla poszczególnych partycji w katalogach `/dev/disk/by-uuid` i `/dev/disk/by-id` (i kilku innych, które nie są tutaj istotne).
 
@@ -46,11 +46,15 @@ Partycje zdefiniowane w plikach `target.uuid` będą:
 - automatycznie montowane w katalogach typu `/media/targets/sda1` (gdzie `sda1` jest identyfikatorem urządzenia i partycji w systemie, np. `/dev/sda1`)
 - symlinkowane do `/media/target` (zawsze będzie to **najnowszy podłączony dysk**)
 
-Jeśli podłączysz do Funkcjonariusza Mobilnego więcej niż 1 dysk na dane jednocześnie, wówczas:
+# Kolejność zdarzeń
+
+Jeśli podłączysz do Funkcjonariusza Mobilnego więcej niż 1 dysk docelowy na dane jednocześnie, wówczas:
 - tylko ostatni podłączony i prawidłowo rozpoznany dysk będzie używany do zapisywania danych
 - odłączenie **dowolnego** z dysków spowoduje przełączenie Funkcjonariusza Mobilnego w tryb "fallback storage"
 
-Aby to naprawić, po prostu odłącz swój dysk na dane, poczekaj 10 sekund i podłącz go ponownie. Natomiast jeśli chcesz **zmienić dysk** (który się np. zapełnił), najpierw odłącz stary, potem podłącz nowy - nigdy odwrotnie.
+Aby to naprawić, po prostu odłącz swój dysk na dane, poczekaj 10 sekund i podłącz go ponownie.
+
+Natomiast jeśli chcesz **zmienić dysk** (który się np. zapełnił), najpierw odłącz stary, potem podłącz nowy - nigdy odwrotnie.
 
 # Skrypt `rebuild-uuid-lists.sh`
 
@@ -95,6 +99,11 @@ Dysk z Funkcjonariuszem zawiera 3 (lub czasem więcej) partycje:
 - jeśli stworzyłeś dodatkowe partycje (zaszyfrowane lub nie), ich identyfikatory UUID również powinny zostać dodane do pliku `ignore.uuid`
 
 # Tryb "fallback storage"
+
+Jeśli:
+- nie jest podłączony żaden dysk docelowy na dane
+- dysk docelowy jest podłączony, ale wcześniej podłączony inny dysk docelowy został odłączony (zwróć uwagę na kolejność zdarzeń)
+
 
 When:
 
