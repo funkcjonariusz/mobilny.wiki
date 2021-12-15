@@ -90,7 +90,7 @@ Jeśli na podłączonym dysku nie istnieje żaden z powyższych łańcuchów kat
 
 # Czy partycje "persistent" od Funkcjonariusza mogą być używane przez Funkcjonariusza Mobilnego?
 
-Funkcjonariusz używa partycji typu `ext4`, z opcjonalnym - aczkolwiek bardzo mocno rekomendowanym - [szyfrowaniem LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Wydajnosc-LUKS). Funkcjonariusz Mobilny może używać partycji od Funkcjonariusza, ale tylko tych [niezaszyfrowanych](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Procedura-awaryjna).
+Funkcjonariusz używa partycji typu `ext4`, z opcjonalnym - aczkolwiek bardzo mocno rekomendowanym - [szyfrowaniem LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Wydajnosc-LUKS). Funkcjonariusz Mobilny może używać partycji od Funkcjonariusza, ale tylko tych [niezaszyfrowanych](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Procedura-awaryjna#metody-zapobiegania-wyciekom-hase%C5%82).
 
 Dysk z Funkcjonariuszem zawiera 3 (lub czasem więcej) partycje:
 
@@ -102,7 +102,7 @@ Dysk z Funkcjonariuszem zawiera 3 (lub czasem więcej) partycje:
 
 Jeśli:
 - nie jest podłączony żaden dysk docelowy na dane
-- dysk docelowy jest podłączony, ale wcześniej podłączony inny dysk docelowy został odłączony (zwróć uwagę na kolejność zdarzeń)
+- dysk docelowy jest podłączony, ale wcześniej podłączony inny dysk docelowy został odłączony (zwróć uwagę na [kolejność zdarzeń](#kolejno%C5%9B%C4%87-zdarze%C5%84))
 
 
 When:
