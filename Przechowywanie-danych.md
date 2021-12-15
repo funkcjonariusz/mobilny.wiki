@@ -92,7 +92,7 @@ Jeśli na podłączonym dysku nie istnieje żaden z powyższych łańcuchów kat
 
 Funkcjonariusz używa partycji typu `ext4`, z opcjonalnym - aczkolwiek bardzo mocno rekomendowanym - [szyfrowaniem LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Wydajnosc-LUKS). Funkcjonariusz Mobilny może używać partycji od Funkcjonariusza, ale tylko tych [niezaszyfrowanych](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Procedura-awaryjna#metody-zapobiegania-wyciekom-hase%C5%82)
 
-W praktyce, jeśli zależy Ci na ograniczeniu kosztu nośników użytych do ataku, warto rozważyć połączenie dysku zapasowego z Funkcjonariuszem, do eksfiltracji starych komputerów, które mają [problem z obsługą szyfrowania LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Problemy-ze-sprzetem-(uniwersalne)#problemy-z-szyfrowaniem-luks) (który to dysk nie będzie szyfrowany), z dyskiem docelowym dla Funkcjonariusza Mobilnego. Natomiast takie połączenie jest jedynym zalecanym.
+W praktyce, jeśli zależy Ci na ograniczeniu kosztu nośników użytych do ataku, warto rozważyć połączenie dysku zapasowego z Funkcjonariuszem, do eksfiltracji starych komputerów, które mają [problem z obsługą szyfrowania LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Problemy-ze-sprzetem-(uniwersalne)#problemy-z-szyfrowaniem-luks) (który to dysk nie będzie szyfrowany), z dyskiem docelowym dla Funkcjonariusza Mobilnego.
 
 Dysk z Funkcjonariuszem zawiera 3 (lub czasem więcej) partycje:
 
@@ -107,6 +107,7 @@ Jeśli:
 - dysk docelowy jest podłączony, ale inny dysk docelowy, podłączony wcześniej, został odłączony (zwróć uwagę na [kolejność zdarzeń](#kolejno%C5%9B%C4%87-zdarze%C5%84))
 - dysk docelowy nie zawiera żadnego z wymaganych [łańcuchów katalogów](#dodatkowe-ograniczenia-dla-partycji-na-dane)
 
+wówczas Funkcjonariusz Mobilny będzie pracował w trybie "fallback storage" - czyli:
 
-
-then all exfiltrated data are saved to internal memory card or hard drive (depending on [your chosen hardware](Recommended-hardware)), in eg. `/media/fallback/20210723/$deviceserial/$partition` subdirectory.
+- katalog `/media/target` będzie linkiem symbolicznym do `/media/fallback` (a ten katalog leży na głównym systemie plików, a więc na karcie pamięci lub dysku wewnętrznym, zależnie od wybranej [platformy sprzętowej](Polecany-sprzet))
+- eksfiltrowane dane będą zapisywane do podkatalogu np. `/media/fallback/20210723/$deviceserial/$partition`
