@@ -1,0 +1,100 @@
+Funkcjonariusz Mobilny zapisuje eksfiltrowane dane:
+- na nośniku wewnętrznym (karcie pamięci w przypadku platform Raspberry Pi i NanoPi, albo dysku SSD w przypadku [innych platform](Polecany-sprzet) - jest to tzw. tryb "fallback storage")
+- na zewnętrznym dysku USB SSD (zwanym dyskiem na dane, lub w niektórych miejscach "celem" - z ang. "target drive")
+
+## Jak działa wykrywanie podłączanych dysków
+
+Kiedy urządzenie klasy USB Mass Storage jest podłączane (lub odłączane) do komputera z Linuxem, jądro generuje całą serię różnych zdarzeń, które mechanizm `udev` przetwarza za pomocą reguł i we współpracy z demonem `systemd` konfiguruje odpowiednie interfejsy - np. pliki urządzeń w katalogu `/dev`, czy linki symboliczne w różnych katalogach.
+
+Konkretnie w przypadku podsystemu "usb" i zdarzeń "add", dodawane są linki symboliczne dla poszczególnych partycji w katalogach `/dev/disk/by-uuid` i `/dev/disk/by-id` (i kilku innych, które nie są tutaj istotne).
+
+Funkcjonariusz Mobilny rozszerza standardowe reguły `udev` o kilka własnych, które dla każdej nowo skonfigurowanej partycji tworzy dynamiczną usługę `systemd`, która z kolei uruchamia eksfiltrację danych z tej partycji. Szczegółowo wygląda to następująco:
+
+- rozpoznanie typu i ustawień partycji
+- sprawdzenie czy jest [zaszyfrowana](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Szyfrowanie-dyskow) (przy użyciu dokładnie tych samych mechanizmów i kluczy, co w przypadku Funkcjonariusza)
+- odszyfrowanie (jeśli udało się znaleźć pasujący klucz)
+- zamontowanie tylko do odczytu
+- uruchomienie [hooków](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Hooki) (ponownie, dokładnie tych samych, co w przypadku Funkcjonariusza)
+- właściwa eksfiltracja (z użyciem tych samych [repozytoriów konfiguracyjnych](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja), co w przypadku Funkcjonariusza)
+- jeśli udało się [dopasować jakiś injector](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Modyfikacja-systemu-plikow):
+   - przemontowanie partycji w tryb do zapisu (jeśli urządzenie pod spodem na to pozwala, a Linux obsługuje zapis do tego typu systemu plików)
+   - uruchomienie injectora (jeśli udało się zamontować system plików do zapisu)
+- odmontowanie
+
+## Pliki `ignore.uuid`
+
+`ignore.uuid` files (provided via [configuration repositories](https://github.com/drivebadger/drivebadger/wiki/Configuration-repositories)) contain lists of UUID partition identifiers, one per line, eg:
+
+```
+2021-02-18-17-44-06-00
+2021-02-18-17-16-26-00
+1366-8586
+FFFF-FFFF
+```
+
+Partitions defined in these files will be completely ignored by Mobile Badger.
+
+There are 2 example repositories with `ignore.uuid` files:
+
+- [ignore-known](https://github.com/drivebadger/ignore-known) - list of real, well-known UUIDs of Kali Linux Live partitions
+- [target-demo](https://github.com/drivebadger/target-demo) - demo repository, showing how to configure your own devices
+
+
+## `target.uuid` files
+
+`target.uuid` files contain lists of UUID partition identifiers, one per line. Partitions defined in this file will be:
+
+- mounted in `/media/targets/sda1` directory (where "sda1" will be replaced by the actual device identifier)
+- symlinked as `/media/target`
+
+If you connect many target drives simultaneously:
+
+- only the last connected one will be used
+- disconnecting **any** of them will revert `/media/target` symlink to fallback storage
+
+To fix it, just disconnect your chosen target drive, wait 10 seconds and connect it again.
+
+
+## `rebuild-uuid-lists.sh` script
+
+`ignore.uuid` and `target.uuid` files are not used directly - instead, after each Git update (or other update operation), all such files are processed by `/opt/drivebadger/internal/mobile/rebuild-uuid-lists.sh` script, which generates temporary files, without comments and empty lines.
+
+If you deploy updates to your Mobile Badger devices other way, than by executing `/opt/drivebadger/update.sh` script, you need to remember about executing `rebuild-uuid-lists.sh` at the end.
+
+
+## Additional requirements for target partitions:
+
+1. For best performance, target partitions should be formatted as `ext4`, however it's not required. You can use any Linux-writable filesystem type. However, as opposite to Drive Badger persistent partitions, LUKS encryption is not supported here.
+
+2. Target filesystem has to have already created one of the following directory chains:
+
+```
+.support/.files
+.files/.data
+files/data
+```
+
+Exfiltrated data is then saved to eg. `/media/target/.files/.data/20210723/$deviceserial/$partition` subdirectory.
+
+If neither of these directory chains is found, then fallback storage will be used. This is a kind of "security by obscurity" mechanism, that at least prevents accidential showing names and serial numbers of exfiltrated devices, when someone accidentally attached your target drive to quickly inspect its contents. You can put eg. some movies or mp3 files inside its root directory, while `.files` directory will be hidden by many file managers.
+
+
+## Can Drive Badger Kali persistent partitions can be used with Mobile Badger?
+
+Yes, but only unencrypted ones. LUKS encryption is not supported.
+
+Drive Badger device contains 3 partitions (or more):
+- the first 2 are standard Kali Linux partitions - their UUIDs should be added to `ignore.uuid` file
+- third partition (or in general, partition labeled `persistence`) should be added to `target.uuid` file
+- if you created additional partitions (encrypted or not), their UUIDs should also be added to `ignore.uuid` file
+
+
+## Fallback storage
+
+When:
+
+- no target drive is connected
+- any previously active target drive was disconnected
+- target drive doesn't contain any of required directories
+
+then all exfiltrated data are saved to internal memory card or hard drive (depending on [your chosen hardware](Recommended-hardware)), in eg. `/media/fallback/20210723/$deviceserial/$partition` subdirectory.
