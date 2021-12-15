@@ -72,7 +72,11 @@ Jeśli wgrywasz aktualizacje na swoje urządzenia z Funkcjonariuszem Mobilnym in
 files/data
 ```
 
-Eksfiltrowane dane są wówczas zapisywane wewnątrz podkatalogu np. `/media/target/.files/.data/20210723/$deviceserial/$partition`.
+eksfiltrowane dane są wówczas zapisywane wewnątrz podkatalogu np.
+
+```
+/media/target/.files/.data/20210723/$deviceserial/$partition
+```
 
 Jeśli na podłączonym dysku nie istnieje żaden z powyższych łańcuchów katalogów, Funkcjonariusz Mobilny przejdzie w tryb "fallback storage". Jest to prosty mechanizm zabezpieczający, mający na celu:
 
