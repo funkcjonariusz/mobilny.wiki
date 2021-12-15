@@ -109,5 +109,5 @@ Jeśli:
 
 wówczas Funkcjonariusz Mobilny będzie pracował w trybie "fallback storage" - czyli:
 
-- katalog `/media/target` będzie linkiem symbolicznym do `/media/fallback` (a ten katalog leży na głównym systemie plików, a więc na karcie pamięci lub dysku wewnętrznym, zależnie od wybranej [platformy sprzętowej](Polecany-sprzet))
+- katalog `/media/target` będzie linkiem symbolicznym do `/media/fallback` (a ten katalog leży na głównym systemie plików, a więc na karcie pamięci lub dysku wewnętrznym, zależnie od wybranej [platformy sprzętowej](Polecany-sprzet#eksfiltracja-danych-na-kart%C4%99-pami%C4%99ci---kiedy-to-ma-sens))
 - eksfiltrowane dane będą zapisywane do podkatalogu np. `/media/fallback/20210723/$deviceserial/$partition`
