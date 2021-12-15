@@ -40,17 +40,18 @@ Dostępne są 2 gotowe, publiczne repozytoria z plikami `ignore.uuid`:
 
 ## Pliki `target.uuid`
 
-`target.uuid` files contain lists of UUID partition identifiers, one per line. Partitions defined in this file will be:
+Pliki `target.uuid` zawierają listy identyfikatorów partycji (UUID), po jednym w każdej linii - identycznie do plików `ignore.uuid`.
 
-- mounted in `/media/targets/sda1` directory (where "sda1" will be replaced by the actual device identifier)
-- symlinked as `/media/target`
+Partycje zdefiniowane w plikach `target.uuid` będą:
+- automatycznie montowane w katalogach typu `/media/targets/sda1` (gdzie `sda1` jest identyfikatorem urządzenia i partycji w systemie, np. `/dev/sda1`)
+- symlinkowane do `/media/target` (zawsze będzie to najnowszy podłączony dysk)
 
-If you connect many target drives simultaneously:
+Jeśli podłączysz do Funkcjonariusza Mobilnego więcej niż 1 dysk, wówczas:
+- tylko ostatni podłączony i prawidłowo rozpoznany dysk będzie używany do zapisywania danych
+- odłączenie **dowolnego** z dysków spowoduje przełączenie Funkcjonariusza Mobilnego w tryb "fallback storage"
 
-- only the last connected one will be used
-- disconnecting **any** of them will revert `/media/target` symlink to fallback storage
+Aby to naprawić, po prostu odłącz swój dysk na dane, poczekaj 10 sekund i podłącz go ponownie
 
-To fix it, just disconnect your chosen target drive, wait 10 seconds and connect it again.
 
 
 ## `rebuild-uuid-lists.sh` script
