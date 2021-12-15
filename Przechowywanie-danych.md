@@ -46,7 +46,7 @@ Partycje zdefiniowane w plikach `target.uuid` będą:
 - automatycznie montowane w katalogach typu `/media/targets/sda1` (gdzie `sda1` jest identyfikatorem urządzenia i partycji w systemie, np. `/dev/sda1`)
 - symlinkowane do `/media/target` (zawsze będzie to najnowszy podłączony dysk)
 
-Jeśli podłączysz do Funkcjonariusza Mobilnego więcej niż 1 dysk, wówczas:
+Jeśli podłączysz do Funkcjonariusza Mobilnego więcej niż 1 dysk na dane jednocześnie, wówczas:
 - tylko ostatni podłączony i prawidłowo rozpoznany dysk będzie używany do zapisywania danych
 - odłączenie **dowolnego** z dysków spowoduje przełączenie Funkcjonariusza Mobilnego w tryb "fallback storage"
 
