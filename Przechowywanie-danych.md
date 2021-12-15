@@ -88,9 +88,11 @@ Jeśli na podłączonym dysku nie istnieje żaden z powyższych łańcuchów kat
 
 2. Proste zabezpieczenie przed przypadkowym ujawnieniem nazw i numerów seryjnych eksfiltrowanych dysków, jeśli ktoś przypadkowo przechwyci Twój dysk z danymi i podłączy do komputera, aby szybko przejrzeć jego zawartość. Dodatkowo możesz dla niepoznaki wgrać do głównego katalogu tego dysku jakieś pliki mp3, filmy itp., a katalog `.files` będzie ukrywany przez wiele menedżerów plików. Dzięki temu, w sytuacjach kryzysowych masz dużą szansę przejść z sukcesem pobieżną inspekcję nośników (np. na przejściu granicznym).
 
-# Czy partycje "persistent" od Funkcjonariusza mogą być używane przez Funkcjonariusza Mobilnego?
+# Czy partycje "persistent" od Funkcjonariusza mogą być używane z Funkcjonariuszem Mobilnym?
 
-Funkcjonariusz używa partycji typu `ext4`, z opcjonalnym - aczkolwiek bardzo mocno rekomendowanym - [szyfrowaniem LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Wydajnosc-LUKS). Funkcjonariusz Mobilny może używać partycji od Funkcjonariusza, ale tylko tych [niezaszyfrowanych](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Procedura-awaryjna#metody-zapobiegania-wyciekom-hase%C5%82).
+Funkcjonariusz używa partycji typu `ext4`, z opcjonalnym - aczkolwiek bardzo mocno rekomendowanym - [szyfrowaniem LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Wydajnosc-LUKS). Funkcjonariusz Mobilny może używać partycji od Funkcjonariusza, ale tylko tych [niezaszyfrowanych](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Procedura-awaryjna#metody-zapobiegania-wyciekom-hase%C5%82)
+
+W praktyce, jeśli zależy Ci na ograniczeniu kosztu nośników użytych do ataku, warto rozważyć połączenie dysku zapasowego z Funkcjonariuszem, do eksfiltracji starych komputerów, które mają [problem z obsługą szyfrowania LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Problemy-ze-sprzetem-(uniwersalne)#problemy-z-szyfrowaniem-luks) (który to dysk nie będzie szyfrowany), z dyskiem docelowym dla Funkcjonariusza Mobilnego. Natomiast takie połączenie jest jedynym zalecanym.
 
 Dysk z Funkcjonariuszem zawiera 3 (lub czasem więcej) partycje:
 
