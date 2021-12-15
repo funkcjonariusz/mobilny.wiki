@@ -102,13 +102,9 @@ Dysk z Funkcjonariuszem zawiera 3 (lub czasem więcej) partycje:
 
 Jeśli:
 - nie jest podłączony żaden dysk docelowy na dane
-- dysk docelowy jest podłączony, ale wcześniej podłączony inny dysk docelowy został odłączony (zwróć uwagę na [kolejność zdarzeń](#kolejno%C5%9B%C4%87-zdarze%C5%84))
+- dysk docelowy jest podłączony, ale inny dysk docelowy, podłączony wcześniej, został odłączony (zwróć uwagę na [kolejność zdarzeń](#kolejno%C5%9B%C4%87-zdarze%C5%84))
+- dysk docelowy nie zawiera żadnego z wymaganych [łańcuchów katalogów](#dodatkowe-ograniczenia-dla-partycji-na-dane)
 
 
-When:
-
-- no target drive is connected
-- any previously active target drive was disconnected
-- target drive doesn't contain any of required directories
 
 then all exfiltrated data are saved to internal memory card or hard drive (depending on [your chosen hardware](Recommended-hardware)), in eg. `/media/fallback/20210723/$deviceserial/$partition` subdirectory.
