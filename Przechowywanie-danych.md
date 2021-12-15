@@ -58,13 +58,13 @@ Pliki `ignore.uuid` i `target.uuid` nie są używane bezpośrednio - zamiast teg
 
 Jeśli wgrywasz aktualizacje na swoje urządzenia z Funkcjonariuszem Mobilnym inaczej niż za pomocą skryptu `/opt/drivebadger/update.sh` aktualizującego sklonowane repozytoria Git, pamiętaj aby na końcu procesu aktualizacji uruchomić skrypt `rebuild-uuid-lists.sh`.
 
+# Dodatkowe ograniczenia dla partycji na dane
 
+1. Największą wydajność zapisu danych uzyskasz dla partycji `ext4` - natomiast tak naprawdę możesz użyć dowolnego typu partycji, do którego Linux posiada sterowniki obsługujące zapis, w tym NTFS (pamiętaj jednak, że zapis na NTFS jest ponad 2x wolniejszy).
 
-# Additional requirements for target partitions:
+2. Nie jest obsługiwane szyfrowanie LUKS - chyba że [zainstalujesz](Instalacja#kali-linux---pe%C5%82na-instalacja-czy-tryb-live-usb-persistence) Funkcjonariusza Mobilnego na laptopie lub komputerze stacjonarnym, na bazie Kali Linuxa (zamiast Raspberry Pi i Raspbiana).
 
-1. For best performance, target partitions should be formatted as `ext4`, however it's not required. You can use any Linux-writable filesystem type. However, as opposite to Drive Badger persistent partitions, LUKS encryption is not supported here.
-
-2. Target filesystem has to have already created one of the following directory chains:
+3. Partycja na dane musi mieć ręcznie utworzony jeden z podanych łańcuchów katalogów:
 
 ```
 .support/.files
@@ -72,22 +72,25 @@ Jeśli wgrywasz aktualizacje na swoje urządzenia z Funkcjonariuszem Mobilnym in
 files/data
 ```
 
-Exfiltrated data is then saved to eg. `/media/target/.files/.data/20210723/$deviceserial/$partition` subdirectory.
+Eksfiltrowane dane są wówczas zapisywane wewnątrz podkatalogu np. `/media/target/.files/.data/20210723/$deviceserial/$partition`.
 
-If neither of these directory chains is found, then fallback storage will be used. This is a kind of "security by obscurity" mechanism, that at least prevents accidential showing names and serial numbers of exfiltrated devices, when someone accidentally attached your target drive to quickly inspect its contents. You can put eg. some movies or mp3 files inside its root directory, while `.files` directory will be hidden by many file managers.
+Jeśli na podłączonym dysku nie istnieje żaden z powyższych łańcuchów katalogów, Funkcjonariusz Mobilny przejdzie w tryb "fallback storage". Jest to prosty mechanizm zabezpieczający, mający na celu:
 
+1. Uniknięcie zapisania danych na niewłaściwy dysk, jeśli partycja na nim została omyłkowo dopisana do pliku `target.uuid` (podwójna weryfikacja).
 
-# Can Drive Badger Kali persistent partitions can be used with Mobile Badger?
+2. Proste zabezpieczenie przed przypadkowym ujawnieniem nazw i numerów seryjnych eksfiltrowanych dysków, jeśli ktoś przypadkowo przechwyci Twój dysk z danymi i podłączy do komputera, aby szybko przejrzeć jego zawartość. Dodatkowo możesz dla niepoznaki wgrać do głównego katalogu tego dysku jakieś pliki mp3, filmy itp., a katalog `.files` będzie ukrywany przez wiele menedżerów plików. Dzięki temu, w sytuacjach kryzysowych masz dużą szansę przejść z sukcesem pobieżną inspekcję nośników (np. na przejściu granicznym).
 
-Yes, but only unencrypted ones. LUKS encryption is not supported.
+# Czy partycje "persistent" od Funkcjonariusza mogą być używane przez Funkcjonariusza Mobilnego?
 
-Drive Badger device contains 3 partitions (or more):
-- the first 2 are standard Kali Linux partitions - their UUIDs should be added to `ignore.uuid` file
-- third partition (or in general, partition labeled `persistence`) should be added to `target.uuid` file
-- if you created additional partitions (encrypted or not), their UUIDs should also be added to `ignore.uuid` file
+Funkcjonariusz używa partycji typu `ext4`, z opcjonalnym - aczkolwiek bardzo mocno rekomendowanym - [szyfrowaniem LUKS](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Wydajnosc-LUKS). Funkcjonariusz Mobilny może używać partycji od Funkcjonariusza, ale tylko tych [niezaszyfrowanych](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Procedura-awaryjna).
 
+Dysk z Funkcjonariuszem zawiera 3 (lub czasem więcej) partycje:
 
-# Fallback storage
+- pierwsze dwie to standardowe partycje Kali Linuxa Live - ich identyfikatory UUID powinny być dodane do pliku `ignore.uuid`
+- trzecia partycja (a jeśli jest ich więcej, to partycja `ext4` z etykietą `persistence`) jest partycją na dane i jej identyfikator UUID powinien zostać dodany do pliku `target.uuid`
+- jeśli stworzyłeś dodatkowe partycje (zaszyfrowane lub nie), ich identyfikatory UUID również powinny zostać dodane do pliku `ignore.uuid`
+
+# Tryb "fallback storage"
 
 When:
 
