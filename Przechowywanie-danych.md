@@ -23,7 +23,7 @@ Funkcjonariusz Mobilny rozszerza standardowe reguły `udev` o kilka własnych, k
 
 ## Pliki `ignore.uuid`
 
-`ignore.uuid` files (provided via [configuration repositories](https://github.com/drivebadger/drivebadger/wiki/Configuration-repositories)) contain lists of UUID partition identifiers, one per line, eg:
+Pliki `ignore.uuid` (dostarczane w [repozytoriach konfiguracyjnych](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Konfiguracja)) zawierają listy identyfikatorów partycji (UUID), po jednym w każdej linii:
 
 ```
 2021-02-18-17-44-06-00
@@ -32,15 +32,13 @@ Funkcjonariusz Mobilny rozszerza standardowe reguły `udev` o kilka własnych, k
 FFFF-FFFF
 ```
 
-Partitions defined in these files will be completely ignored by Mobile Badger.
+Partycje zdefiniowane w tych plikach (może być ich wiele, dostarczonych przez kilka odrębnych repozytoriów) będą kompletnie ignorowane przez Funkcjonariusza Mobilnego.
 
-There are 2 example repositories with `ignore.uuid` files:
+Dostępne są 2 gotowe, publiczne repozytoria z plikami `ignore.uuid`:
+- [ignore-known](https://github.com/drivebadger/ignore-known) - lista realnych, dobrze znanych identyfikatorów UUID różnych wersji partycji z Kali Linuxem Live (nie ma sensu eksfiltrować gotowych obrazów ISO) - repozytorium to jest domyślnie instalowane przez [przykładowy skrypt instalacyjny](Instalacja#przyk%C5%82adowy-skrypt-instalacyjny)
+- [target-demo](https://github.com/drivebadger/target-demo) - repozytorium demonstracyjne (nie powinieneś go bezpośrednio instalować, ale przygotować na jego podstawie własne repozytorium prywatne), pokazujące jak skonfigurować swoje własne urządzenia z Funkcjonariuszem i Funkcjonariuszem Mobilnym
 
-- [ignore-known](https://github.com/drivebadger/ignore-known) - list of real, well-known UUIDs of Kali Linux Live partitions
-- [target-demo](https://github.com/drivebadger/target-demo) - demo repository, showing how to configure your own devices
-
-
-## `target.uuid` files
+## Pliki `target.uuid`
 
 `target.uuid` files contain lists of UUID partition identifiers, one per line. Partitions defined in this file will be:
 
