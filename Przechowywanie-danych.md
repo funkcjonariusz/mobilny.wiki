@@ -8,7 +8,7 @@ Kiedy urządzenie klasy USB Mass Storage jest podłączane (lub odłączane) do 
 
 Konkretnie w przypadku podsystemu "usb" i zdarzeń "add", dodawane są linki symboliczne dla poszczególnych partycji w katalogach `/dev/disk/by-uuid` i `/dev/disk/by-id` (i kilku innych, które nie są tutaj istotne).
 
-Funkcjonariusz Mobilny rozszerza standardowe reguły `udev` o kilka własnych, które dla każdej nowo skonfigurowanej partycji tworzy dynamiczną usługę `systemd`, która z kolei uruchamia eksfiltrację danych z tej partycji. Szczegółowo wygląda to następująco:
+Funkcjonariusz Mobilny rozszerza standardowe reguły `udev` o kilka własnych, które dla każdej nowo skonfigurowanej partycji tworzą dynamiczną usługę `systemd`, która z kolei uruchamia eksfiltrację danych z tej partycji. Szczegółowo wygląda to następująco:
 
 - rozpoznanie typu i ustawień partycji
 - sprawdzenie czy jest [zaszyfrowana](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Szyfrowanie-dyskow) (przy użyciu dokładnie tych samych mechanizmów i kluczy, co w przypadku Funkcjonariusza)
