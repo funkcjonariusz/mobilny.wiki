@@ -42,7 +42,7 @@ Na samym początku tego tekstu była mowa o przynajmniej 2 działających portac
    - preferowany jest tu port USB 3.0, a w przypadku działań stacjonarnych, opcjonalnie nawet nowszy (i szybszy)
    - zależnie od mocy obliczeniowej rozważanego sprzętu, może się przydać więcej takich portów (do eksfiltracji kilku nośników równolegle)
 2. Podłączenie Twojego docelowego nośnika na dane - tu również przyda się port USB 3.0, natomiast w przypadku działań ukrytych można się zdecydować na eksfiltrację bezpośrednio na kartę pamięci, wówczas port ten nie jest niezbędny.
-3. Podłączenie [wyświetlacza](https://github.com/funkcjonariusz/mobilny/wiki/Sygnalizacja-zdarzen) USB, np. BlinkStick Strip - w przypadku Raspberry Pi podstawowym typem wyświetlaczy są te z interfejsem GPIO (nakładane na złącze szpilkowe), wówczas port ten jest zbędny - natomiast w niektórych przypadkach większy sens może mieć właśnie wyświetlacz USB.
+3. Podłączenie [wyświetlacza](Sygnalizacja-zdarzen) USB, np. BlinkStick Strip - w przypadku Raspberry Pi podstawowym typem wyświetlaczy są te z interfejsem GPIO (nakładane na złącze szpilkowe), wówczas port ten jest zbędny - natomiast w niektórych przypadkach większy sens może mieć właśnie wyświetlacz USB.
 
 # Eksfiltracja danych na kartę pamięci - kiedy to ma sens?
 
