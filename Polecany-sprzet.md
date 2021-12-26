@@ -16,7 +16,7 @@ Wybierając właściwy sprzęt, powinieneś zwrócić uwagę na 8 głównych czy
 - zasilanie (pobór mocy, stabilność przy zbyt słabym zasilaniu, współpraca z power bankami)
 - wydajność procesora i I/O
 - liczba dostępnych portów USB 3.0 lub nowszych
-- jakie są możliwości [sygnalizacji zdarzeń](https://github.com/funkcjonariusz/mobilny/wiki/Sygnalizacja-zdarzen) (w przypadku wersji mobilnej)
+- jakie są możliwości [sygnalizacji zdarzeń](Sygnalizacja-zdarzen) (w przypadku wersji mobilnej)
 - nacisk na standaryzację i wymienność, czy maksymalizację parametrów (w przypadku wersji mobilnej)
 - temperatura pracy i kwestie chłodzenia (w przypadku wersji mobilnej)
 - możliwość zaszyfrowana dysku (w przypadku wersji stacjonarnej)
@@ -46,7 +46,7 @@ Na samym początku tego tekstu była mowa o przynajmniej 2 działających portac
 
 # Eksfiltracja danych na kartę pamięci - kiedy to ma sens?
 
-Zarówno platforma Raspberry Pi jak i jej klony (w tym NanoPi) używa kart pamięci typu MicroSD do rozruchu systemu. Funkcjonariusz Mobilny może [zapisywać eksfiltrowane dane](https://github.com/funkcjonariusz/mobilny/wiki/Przechowywanie-danych) albo na zewnętrznym dysku USB, albo na wewnętrznej karcie pamięci (tryb "fallback storage").
+Zarówno platforma Raspberry Pi jak i jej klony (w tym NanoPi) używa kart pamięci typu MicroSD do rozruchu systemu. Funkcjonariusz Mobilny może [zapisywać eksfiltrowane dane](Przechowywanie-danych) albo na zewnętrznym dysku USB, albo na wewnętrznej karcie pamięci (tryb "fallback storage").
 
 Z punktu widzenia funkcjonalnego, użycie wewnętrznej karty pamięci ma sens w trzech przypadkach:
 - prowadząc działania w trybie ukrytym, gdy zależy Ci na maksymalnym zakamuflowaniu sprzętu, za to proces eksfiltracji może trwać dużo dłużej
@@ -69,7 +69,7 @@ Poniżej kilka naszych rekomendacji z podziałem na sposoby działania.
 - tylko 512 MB RAM, co w zupełności wystarczy do eksfiltracji danych, ale ogranicza ewentualne przyszłe zastosowania (np. rozpoznawanie obrazu)
 - bardzo niewielkie zużycie energii, działa stabilnie na większości power banków, tanich ładowarek do telefonów itp. (oficjalne zapotrzebowanie 2A, realnie dużo mniejsze), nie przegrzewa się
 - zmodyfikowana wersja Ubuntu 16.04 LTS
-- 8-liniowy wyświetlacz tekstowy OLED, [pokazujący bieżące aktywności](https://github.com/funkcjonariusz/mobilny/wiki/Sygnalizacja-zdarzen)
+- 8-liniowy wyświetlacz tekstowy OLED, [pokazujący bieżące aktywności](Sygnalizacja-zdarzen)
 - zintegrowane wyjście dźwiękowe mini-jack, 3 programowalne przyciski, elegancka obudowa - łatwy do charakteryzacji jako odtwarzacz mp3
 - cena [poniżej 300 zł](https://botland.com.pl/moduly-nanopi/9477-zestaw-complete-starter-kit-z-nanopi-neo-512mb-5904422313432.html) brutto
 
@@ -80,7 +80,7 @@ Poniżej kilka naszych rekomendacji z podziałem na sposoby działania.
 ## Do działania w kamuflażu: NanoPi-NEO3
 
 - nadal jeden z najmniejszych modeli (tylko 48 x 48 mm)
-- tylko 1 port USB 3.0 (wymaga albo huba USB i wyświetlacza [BlinkStick](https://www.blinkstick.com/products/blinkstick-strip), albo działania w trybach [headless](https://github.com/funkcjonariusz/mobilny/wiki/Sygnalizacja-zdarzen) i fallback storage)
+- tylko 1 port USB 3.0 (wymaga albo huba USB i wyświetlacza [BlinkStick](https://www.blinkstick.com/products/blinkstick-strip), albo działania w trybach [headless](Sygnalizacja-zdarzen) i fallback storage)
 - szybki procesor i 2 GB RAM, co pozwala zarówno na eksfiltrację danych, jak i w przyszłości na dodatkowe zastosowania
 - niewielkie zużycie energii, działa stabilnie na większości power banków, tanich ładowarek do telefonów itp., nie przegrzewa się
 - zmodyfikowana wersja Ubuntu 20.04 LTS
