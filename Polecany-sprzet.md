@@ -100,7 +100,7 @@ Przewagą tego modelu nad poprzednikiem jest dużo większa wydajność (a więc
 - **bardzo prądożerne**, wymaga zasilacza USB o mocy 3A lub większej (tego typu zasilacze i power banki oczywiście istnieją, ale są dość masywne, co w terenie może być problematyczne - często prościej jest użyć po prostu laptopa)
 - przetestowane z power bankiem [Anker PowerCore Select 20000 mAh](https://www.x-kom.pl/p/525734-powerbank-anker-powercore-select-20000-mah-2x-usb-30-3a.html) z wyjściem 3A (waga 390g), w trybie idle pracuje ponad 20h
 - 2 porty HDMI, do podłączenia 2 monitorów - zakładając, że atak będzie prowadzony w miejscu, gdzie są dostępne monitory ze złączem HDMI, ten sprzęt jest mniejszy, lżejszy i tańszy od laptopa
-- kompatybilne z większością rozszerzeń dla Raspberry Pi, w tym z [Pimoroni Blinkt](https://shop.pimoroni.com/products/blinkt) (Funkcjonariusz Mobilny może na nim [sygnalizować bieżące aktywności](Events-display) za pomocą wielokolorowych diod LED, więc monitor nie jest niezbędny)
+- kompatybilne z większością rozszerzeń dla Raspberry Pi, w tym z [Pimoroni Blinkt](https://shop.pimoroni.com/products/blinkt) (Funkcjonariusz Mobilny może na nim [sygnalizować bieżące aktywności](Sygnalizacja-zdarzen) za pomocą wielokolorowych diod LED, więc monitor nie jest niezbędny)
 - kompatybilne z systemami Raspbian Buster i Ubuntu 20.04 LTS w wersji dla procesorów ARM (z wersjami 32- i 64-bitowymi)
 - cena [poniżej 400 zł](https://botland.com.pl/raspberry-pi-400/17918-raspberry-pi-400-us-wifi-dualband-bluetooth-4gb-ram-18ghz-728886755028.html) brutto
 
