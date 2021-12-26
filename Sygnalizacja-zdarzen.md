@@ -98,19 +98,19 @@ Dzięki takiemu podziałowi, podłączając duży dysk twardy, z wieloma partycj
 
 W tej chwili obsługiwane są wyświetlacze używające 3 typów złącz:
 
-1. [GPIO dla Raspberry Pi](https://botland.com.pl/blog/wyprowadzenia-gpio-raspberry-pi-jak-to-dziala/):
+###### [GPIO dla Raspberry Pi](https://botland.com.pl/blog/wyprowadzenia-gpio-raspberry-pi-jak-to-dziala/):
 - jest to 40-pinowe złącze szpilkowe, które znajdziesz na krawędzi płytki
 - obejmuje ono 3 różne interfejsy sterujące urządzeniami zewnętrznymi: I2C, SPI i UART
 - złącze to jest kompatybilne z każdym modelem Raspberry Pi począwszy od B+, oraz z wieloma klonami innych firm
 - większość obsługiwanych wyświetlaczy korzysta właśnie z tego złącza
 - płytki Raspberry Pi sprzedawane są w dwóch wersjach: z wlutowanym konektorem szpilkowym lub bez niego - zwróć uwagę na wersję, którą kupujesz
 
-2. [GPIO dla NanoPi NEO/NEO2](http://wiki.friendlyarm.com/wiki/index.php/WiringNP:_NanoPi_NEO/NEO2/Air_GPIO_Programming_with_C):
+###### [GPIO dla NanoPi NEO/NEO2](http://wiki.friendlyarm.com/wiki/index.php/WiringNP:_NanoPi_NEO/NEO2/Air_GPIO_Programming_with_C):
 - jest to również złącze szpilkowe, działające na niemalże identycznych zasadach jak to dla Raspberry Pi, z podobnymi interfejsami komunikacyjnymi - jednakże z uwagi na poziom miniaturyzacji platformy NanoPi, nie jest ono bezpośrednio kompatybilne (ani rozmiarem, ani wyprowadzeniami, ani szczegółowym działaniem interfejsów)
 - natomiast dla programistów języka Python, producent przygotował [wersję biblioteki GPIO](http://wiki.friendlyarm.com/wiki/index.php/RPi.GPIO_:_NanoPi_NEO/NEO2/Air_GPIO_Programming_with_Python) kompatybilną z Raspberry Pi na poziomie tego języka
 - obecnie z tego złącza korzysta tylko wyświetlacz BakeBit NanoHat OLED, zintegrowany z [polecaną przez nas](Polecany-sprzet#do-dzia%C5%82ania-w-pe%C5%82nym-ukryciu-nanopi-neo2--bakebit-nanohat-oled) platformą NanoPi-NEO2
 
-3. USB:
+###### USB:
 - obecnie dostępny jest tylko sterownik dla wyświetlacza [BlinkStick Strip](https://www.blinkstick.com/products/blinkstick-strip), natomiast można go bardzo łatwo dostosować do innych modeli [BlinkStick](https://www.blinkstick.com/)
 - zasadniczą przewagą wyświetlaczy USB jest możliwość ich podłączania i odłączania w trakcie działania Funkcjonariusza Mobilnego - można nawet równolegle podłączyć kilka sztuk, np. przełączając się z jednego na drugi (np. z wersji mobilnej na wersję zakamuflowaną w desce rozdzielczej samochodu)
 
