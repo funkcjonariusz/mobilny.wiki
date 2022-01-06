@@ -1,4 +1,4 @@
-Funkcjonariusz Mobilny został przetestowany z następującym sprzętem i systemami operacyjnymi:
+[Funkcjonariusz Mobilny](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Funkcjonariusz-Mobilny) został przetestowany z następującym sprzętem i systemami operacyjnymi:
 
 | Typ     | Model    | Nazwa         | Wersja systemu | Komentarze |
 | ------- | -------- | ------------- | -------------- | ---------- |
