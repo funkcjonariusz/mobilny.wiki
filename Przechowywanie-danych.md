@@ -1,4 +1,4 @@
-Funkcjonariusz Mobilny zapisuje eksfiltrowane dane:
+[Funkcjonariusz Mobilny](https://github.com/funkcjonariusz/funkcjonariusz/wiki/Funkcjonariusz-Mobilny) zapisuje eksfiltrowane dane:
 - na nośniku wewnętrznym (karcie pamięci w przypadku platform Raspberry Pi i NanoPi, albo dysku SSD w przypadku [innych platform](Polecany-sprzet) - jest to tzw. tryb "fallback storage")
 - na zewnętrznym dysku USB SSD (zwanym dyskiem na dane, lub w niektórych miejscach "celem" - z ang. "target drive")
 
