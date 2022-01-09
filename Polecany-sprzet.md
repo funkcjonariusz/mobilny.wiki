@@ -80,7 +80,7 @@ Poniżej kilka naszych rekomendacji z podziałem na sposoby działania.
 ## Do działania w kamuflażu: NanoPi-NEO3
 
 - nadal jeden z najmniejszych modeli (tylko 48 x 48 mm)
-- tylko 1 port USB 3.0 (wymaga albo huba USB i wyświetlacza [BlinkStick](https://www.blinkstick.com/products/blinkstick-strip), albo działania w trybach [headless](Sygnalizacja-zdarzen) i fallback storage)
+- tylko 1 port USB 3.0 (wymaga albo huba USB i wyświetlacza [BlinkStick](https://www.blinkstick.com/products/blinkstick-strip), albo działania w trybach [headless](Sygnalizacja-zdarzen) i [fallback storage](Przechowywanie-danych#tryb-fallback-storage))
 - szybki procesor i 2 GB RAM, co pozwala zarówno na eksfiltrację danych, jak i w przyszłości na dodatkowe zastosowania
 - niewielkie zużycie energii, działa stabilnie na większości power banków, tanich ładowarek do telefonów itp., nie przegrzewa się
 - zmodyfikowana wersja Ubuntu 20.04 LTS
