@@ -1,1 +1,1 @@
-© 2020-2021 Tomasz Klim, Klim Baron Business Solutions Sp. o.o. Wszelkie prawa zastrzeżone.
+© 2020-2022 Tomasz Klim Payload.pl, Wszelkie prawa zastrzeżone.
