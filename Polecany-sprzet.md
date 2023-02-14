@@ -89,7 +89,7 @@ Poniżej kilka naszych rekomendacji z podziałem na sposoby działania.
 
 Przewagą tego modelu nad poprzednikiem jest dużo większa wydajność (a więc szybkość eksfiltracji danych). Model ten powinien świetnie sprawdzić się wszędzie tam, gdzie możliwe jest wbudowanie [któregoś z wyświetlaczy BlinkStick](https://www.blinkstick.com/) w jakąś większą konstrukcję - np. w deskę rozdzielczą samochodu.
 
-<img src="https://kamami.pl/72356-thickbox_default/nanopi-neo3-minikomputer-z-procesorem-rockchip-rk3328-i-2gb-ram.jpg" width="350">
+<img src="https://cdn1.botland.com.pl/91705-pdt_540/nanopi-neo3-lts-rk3328-quad-core-13-ghz-2gb-ram-z-obudowa-i-radiatorem.jpg" width="200">
 
 
 ## Do działania jawnego, ale częściowo mobilnego: Raspberry Pi 400
